@@ -446,6 +446,7 @@ function updateBike(dt){
   state.bike.rotation.y=-state.yaw;
   $("speed").textContent=Math.round(state.speed);
   $("distance").textContent=Math.round(state.distance);
+  $("coins").textContent=state.coins;
 }
 function updateCamera(dt){
   const forward=new THREE.Vector3(Math.sin(state.yaw),0,-Math.cos(state.yaw));
@@ -484,7 +485,8 @@ function bindControls(){
   $("resume").addEventListener("click",()=>pause(false));
   $("restart").addEventListener("click",()=>{
     state.x=state.index.player_start.x;state.z=state.index.player_start.z;
-    state.yaw=0;state.speed=0;state.distance=0;state.missionIndex=0;state.coins=0;setMissionTarget();pause(false);
+    state.yaw=0;state.speed=0;state.distance=0;state.missionIndex=0;state.coins=0;
+    $("coins").textContent="0";setMissionTarget();pause(false);
   });
   addEventListener("keydown",e=>{
     if(e.key==="ArrowLeft"||e.key==="a")state.left=true;
