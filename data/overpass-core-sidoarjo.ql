@@ -1,16 +1,13 @@
 /*
- CIA TRAFFIC 3D — central Sidoarjo OSM extraction template
+ CIA TRAFFIC 3D — Kecamatan Sidoarjo OSM extraction template
 
- First resolve one administrative relation:
-   boundary=administrative
-   admin_level=7
-   name=Sidoarjo OR name=Kecamatan Sidoarjo
+ Indonesia OSM convention:
+   admin_level=6 -> Kecamatan
+   admin_level=7 -> Desa/Kelurahan
 
- The relation is a provisional OSM boundary, not a certified government polygon.
- Compare it with the current official Sidoarjo Geoportal boundary before production.
-
- Replace RELATION_ID below with the unique relation ID returned by the resolver.
- Do not use a Kabupaten boundary or an invented bbox as a substitute.
+ Resolve the district relation first. Its OSM polygon is provisional and must be
+ compared with the current Sidoarjo Geoportal boundary before production.
+ Replace RELATION_ID only with a verified Kecamatan Sidoarjo relation ID.
 */
 
 [out:json][timeout:180];
@@ -33,5 +30,4 @@ relation(RELATION_ID)->.district;
   nwr["natural"](area.district_area);
   nwr["public_transport"](area.district_area);
 );
-
 out body geom;
