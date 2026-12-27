@@ -2,7 +2,7 @@
   "project": "CIA TRAFFIC 3D",
   "dataset": "central-sidoarjo-game-tiles",
   "version": 1,
-  "built_at": "2026-12-27T17:11:12.675Z",
+  "built_at": "2026-12-27T17:21:16.889Z",
   "boundary": {
     "osm_relation_id": 9680045,
     "name": "Sidoarjo",
@@ -29,6 +29,2168 @@
     "id": "way/256685134",
     "name": "Alun-Alun Sidoarjo"
   },
+  "landmarks": [
+    {
+      "id": "way/1338985965",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -2048.3,
+      "z": -1483.69,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/11938642769",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -2036.82,
+      "z": -1066.15,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/13411725608",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -2374.1,
+      "z": -3830.37,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13452616904",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -1850.41,
+      "z": -3096.08,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/13452620428",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -2377.74,
+      "z": -3590.11,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13455626704",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -4448.19,
+      "z": -2731.69,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/13926263401",
+      "name": "Alfamart",
+      "category": "convenience",
+      "x": -3638.78,
+      "z": -2334.86,
+      "tile": "-8_-5"
+    },
+    {
+      "id": "node/13517066972",
+      "name": "ALFAMIDI",
+      "category": "convenience",
+      "x": -4014.8,
+      "z": -2093.9,
+      "tile": "-9_-5"
+    },
+    {
+      "id": "node/12037876269",
+      "name": "Alfamidi Gebang Sekardangan",
+      "category": "convenience",
+      "x": -1720.14,
+      "z": -683.56,
+      "tile": "-4_-2"
+    },
+    {
+      "id": "node/13452506195",
+      "name": "Alun Alun Sidoarjo",
+      "category": "food_court",
+      "x": -2642.3,
+      "z": -3056.14,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/256685134",
+      "name": "Alun-Alun Sidoarjo",
+      "category": "park",
+      "x": -2628.3,
+      "z": -3046.75,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/10023921937",
+      "name": "Alun-Alun Sidoarjo",
+      "category": "park",
+      "x": -2653.36,
+      "z": -3043.35,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/10965647555",
+      "name": "Alun-alun Sidoarjo I",
+      "category": "place",
+      "x": -2711.32,
+      "z": -2941.32,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/13945145201",
+      "name": "Angkringan Ireng Pothe",
+      "category": "restaurant",
+      "x": -4187.05,
+      "z": -1887.85,
+      "tile": "-9_-4"
+    },
+    {
+      "id": "node/14459825801",
+      "name": "Apotek Barokah Medika",
+      "category": "pharmacy",
+      "x": -6659.44,
+      "z": -3046.18,
+      "tile": "-14_-7"
+    },
+    {
+      "id": "node/4674046962",
+      "name": "Apotek K 24",
+      "category": "pharmacy",
+      "x": -3602.57,
+      "z": -2664.52,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "node/7428552140",
+      "name": "Apotek Rejeki",
+      "category": "pharmacy",
+      "x": -2687.85,
+      "z": -919.44,
+      "tile": "-6_-2"
+    },
+    {
+      "id": "node/14436554301",
+      "name": "Apotek Sidoarjo",
+      "category": "pharmacy",
+      "x": -2660.78,
+      "z": -1876.2,
+      "tile": "-6_-4"
+    },
+    {
+      "id": "node/7428552139",
+      "name": "Apotek Yani",
+      "category": "pharmacy",
+      "x": -2734.55,
+      "z": -952.66,
+      "tile": "-6_-2"
+    },
+    {
+      "id": "node/10023917905",
+      "name": "Atm Bank BRI",
+      "category": "atm",
+      "x": -2381.44,
+      "z": -3581.41,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/10023889632",
+      "name": "Atm Bank Mandiri",
+      "category": "atm",
+      "x": -2666.48,
+      "z": -3402.63,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/12385695704",
+      "name": "ATM BNI",
+      "category": "atm",
+      "x": -2041.31,
+      "z": -1459.77,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/12397884586",
+      "name": "Aula PMI Kabupaten Sidoarjo",
+      "category": "social_facility",
+      "x": -2623.19,
+      "z": -2762.72,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/10023921936",
+      "name": "AZKO Sidoarjo",
+      "category": "hardware",
+      "x": -2403.1,
+      "z": -3502.92,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13452626807",
+      "name": "B Clinic",
+      "category": "beauty",
+      "x": -2337.71,
+      "z": -4084.34,
+      "tile": "-5_-9"
+    },
+    {
+      "id": "node/11938620569",
+      "name": "Bakso Solo H. Kasan",
+      "category": "restaurant",
+      "x": -1819.51,
+      "z": -726.78,
+      "tile": "-4_-2"
+    },
+    {
+      "id": "node/4664675093",
+      "name": "Bank BCA",
+      "category": "bank",
+      "x": -2560.87,
+      "z": -2730.38,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/10023849782",
+      "name": "Bank BNI Sidoarjo",
+      "category": "bank",
+      "x": -2408.79,
+      "z": -3417.68,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/4664675092",
+      "name": "Bank BRI",
+      "category": "bank",
+      "x": -2554.67,
+      "z": -2797.43,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/4664675091",
+      "name": "Bank Bukopin",
+      "category": "bank",
+      "x": -2524.27,
+      "z": -2887.01,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "way/474797804",
+      "name": "Bank Danamon",
+      "category": "bank",
+      "x": -2454.51,
+      "z": -3195.26,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/4664675090",
+      "name": "Bank Jatim",
+      "category": "bank",
+      "x": -2531.48,
+      "z": -2861.41,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "way/474797805",
+      "name": "Bank Mandiri",
+      "category": "bank",
+      "x": -2459.81,
+      "z": -3167.02,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/4109541378",
+      "name": "Bank Tabungan Negara Cabang Sidoarjo",
+      "category": "bank",
+      "x": -2481.64,
+      "z": -3072.35,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/13563307867",
+      "name": "Benang Raja",
+      "category": "clothes",
+      "x": -2978.06,
+      "z": -2229.19,
+      "tile": "-6_-5"
+    },
+    {
+      "id": "node/13452625037",
+      "name": "BOLDe",
+      "category": "yes",
+      "x": -2386.09,
+      "z": -3788.63,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13946892201",
+      "name": "Brundy Cafe & Resto",
+      "category": "cafe",
+      "x": -4650.62,
+      "z": -2230.67,
+      "tile": "-10_-5"
+    },
+    {
+      "id": "node/4686720818",
+      "name": "CI Walk",
+      "category": "yes",
+      "x": -2812.14,
+      "z": -1492.7,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "way/300885950",
+      "name": "City Plaza Sidoarjo",
+      "category": "mall",
+      "x": -3009.22,
+      "z": -2452.79,
+      "tile": "-7_-5"
+    },
+    {
+      "id": "node/11986939158",
+      "name": "Cracking Chambers",
+      "category": "cafe",
+      "x": -1840.09,
+      "z": -2798.44,
+      "tile": "-4_-6"
+    },
+    {
+      "id": "node/4860997393",
+      "name": "Depot Tiara",
+      "category": "restaurant",
+      "x": -2932.42,
+      "z": -3531.54,
+      "tile": "-6_-8"
+    },
+    {
+      "id": "way/1095145786",
+      "name": "Dinas Perpustakaan dan Kearsipan Sidoarjo",
+      "category": "library",
+      "x": -2418.37,
+      "z": -2822.97,
+      "tile": "-5_-6"
+    },
+    {
+      "id": "node/10023913125",
+      "name": "Dunkin' Donuts",
+      "category": "fast_food",
+      "x": -2466.73,
+      "z": -3146.81,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/9813651476",
+      "name": "EF English First Lemahputro",
+      "category": "language_school",
+      "x": -4082.51,
+      "z": -2636.1,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/8726490257",
+      "name": "Evoush ( PT. Pieneleng Indah Cemerlang )",
+      "category": "park",
+      "x": -153.47,
+      "z": -1420.46,
+      "tile": "-1_-3"
+    },
+    {
+      "id": "node/13945198601",
+      "name": "Fastaman Green Taman Pinang",
+      "category": "garden_centre",
+      "x": -3916.54,
+      "z": -1878.27,
+      "tile": "-8_-4"
+    },
+    {
+      "id": "way/640433100",
+      "name": "favehotel Sidoarjo",
+      "category": "hotel",
+      "x": -2301.52,
+      "z": -3754.86,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/11003380243",
+      "name": "Gado Gado Bu Ninik ( Gado Gado Monginsidi 54 )",
+      "category": "restaurant",
+      "x": -1950.76,
+      "z": -2803.12,
+      "tile": "-4_-6"
+    },
+    {
+      "id": "way/638822763",
+      "name": "GBI Narwastu Sidoarjo",
+      "category": "place_of_worship",
+      "x": -5695.92,
+      "z": -4332.57,
+      "tile": "-12_-9"
+    },
+    {
+      "id": "way/640776757",
+      "name": "Gedung Basket / Bulu Tangkis",
+      "category": "sports_centre",
+      "x": -3825.53,
+      "z": -2944.89,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "node/13516365783",
+      "name": "Gerpekin aja",
+      "category": "fast_food",
+      "x": -1169.38,
+      "z": -3627.43,
+      "tile": "-3_-8"
+    },
+    {
+      "id": "way/751823559",
+      "name": "GOR Jogging Track",
+      "category": "park",
+      "x": -3826.01,
+      "z": -2875.07,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "way/317610943",
+      "name": "GPIB Bethesda",
+      "category": "place_of_worship",
+      "x": -2291.08,
+      "z": -2921.73,
+      "tile": "-5_-6"
+    },
+    {
+      "id": "way/1550057086",
+      "name": "Grand Toserba Lebo",
+      "category": "supermarket",
+      "x": -7508.2,
+      "z": -2539.37,
+      "tile": "-16_-6"
+    },
+    {
+      "id": "node/9824139825",
+      "name": "Halte Lippo Plaza Sidoarjo",
+      "category": "place",
+      "x": -4789.28,
+      "z": -2955.57,
+      "tile": "-10_-6"
+    },
+    {
+      "id": "way/635887252",
+      "name": "Halte Pagerwojo",
+      "category": "place",
+      "x": -2929.53,
+      "z": -3503.81,
+      "tile": "-6_-8"
+    },
+    {
+      "id": "node/9813550497",
+      "name": "Halte Stasiun Sidoarjo",
+      "category": "place",
+      "x": -3073.87,
+      "z": -1797.73,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/9818913154",
+      "name": "Happy Puppy Suncity",
+      "category": "karaoke_box",
+      "x": -3269.57,
+      "z": -2616,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "way/640776915",
+      "name": "Hartono Electronic Sidoarjo",
+      "category": "yes",
+      "x": -2456.83,
+      "z": -3112.9,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/13455627349",
+      "name": "HDI Sidoarjo",
+      "category": "herbalist",
+      "x": -4450.15,
+      "z": -2726.14,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/3049156889",
+      "name": "Hero Sidoarjo",
+      "category": "supermarket",
+      "x": -4066.99,
+      "z": -2685.57,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/12044550269",
+      "name": "Hisana Fried Chicken",
+      "category": "fast_food",
+      "x": -2078.88,
+      "z": -1076.32,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/13563252124",
+      "name": "Holland Bakery",
+      "category": "bakery",
+      "x": -2701.07,
+      "z": -2487.27,
+      "tile": "-6_-5"
+    },
+    {
+      "id": "node/13411728024",
+      "name": "HONDA Ahass",
+      "category": "motorcycle_repair",
+      "x": -2371.72,
+      "z": -3860.01,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "way/638666476",
+      "name": "Hotel Delta Sinar Mayang",
+      "category": "hotel",
+      "x": -3106.79,
+      "z": -2328.12,
+      "tile": "-7_-5"
+    },
+    {
+      "id": "node/9813636946",
+      "name": "Hotel Luminor Sidoarjo",
+      "category": "hotel",
+      "x": -4268.79,
+      "z": -2739.6,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/13597112875",
+      "name": "HYUNDAI",
+      "category": "car_repair",
+      "x": -2656.58,
+      "z": -1454.02,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13597143081",
+      "name": "HYUNDAI",
+      "category": "car",
+      "x": -2662.43,
+      "z": -1455.87,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13452615635",
+      "name": "Indah Bordir",
+      "category": "clothes",
+      "x": -2390.82,
+      "z": -3269.03,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "way/639112281",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -7687.84,
+      "z": -2303.56,
+      "tile": "-16_-5"
+    },
+    {
+      "id": "node/9808860664",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -1284.3,
+      "z": -2617.64,
+      "tile": "-3_-6"
+    },
+    {
+      "id": "node/11938649069",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -2061.63,
+      "z": -1046.23,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/12037865269",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -1656.72,
+      "z": -620.65,
+      "tile": "-4_-2"
+    },
+    {
+      "id": "node/13452562280",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -2392.71,
+      "z": -3768.49,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13452618232",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -1816.28,
+      "z": -3077.73,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/13517070884",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -4133.13,
+      "z": -2123.16,
+      "tile": "-9_-5"
+    },
+    {
+      "id": "node/13517071846",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -3992.58,
+      "z": -2260.5,
+      "tile": "-8_-5"
+    },
+    {
+      "id": "node/13563317395",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -2698.34,
+      "z": -1156.09,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13597141964",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -2658.77,
+      "z": -1478.4,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13926242003",
+      "name": "Indomaret",
+      "category": "convenience",
+      "x": -2787.57,
+      "z": -2757.68,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/10023916899",
+      "name": "Indomaret Ahmad Yani",
+      "category": "convenience",
+      "x": -2508.81,
+      "z": -3056.67,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/1338985964",
+      "name": "Indomaret Dr Wahidin",
+      "category": "convenience",
+      "x": -2055.35,
+      "z": -1469.11,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/10023896057",
+      "name": "Indomaret Raya Jenggolo Timur",
+      "category": "convenience",
+      "x": -2342.04,
+      "z": -3814.61,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/14078060101",
+      "name": "Indomaret Safe n' Lock",
+      "category": "department_store",
+      "x": -247.25,
+      "z": -941.66,
+      "tile": "-1_-2"
+    },
+    {
+      "id": "node/10023921938",
+      "name": "Jogging Track Alun-Alun Sidoarjo",
+      "category": "park",
+      "x": -2700.81,
+      "z": -2997.34,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "way/1579355419",
+      "name": "Kantor Bersama Samsat Sidoarjo",
+      "category": "police",
+      "x": -5947.17,
+      "z": -3338.58,
+      "tile": "-12_-7"
+    },
+    {
+      "id": "way/249861268",
+      "name": "Kantor Pos Sidoarjo",
+      "category": "post_office",
+      "x": -2835.52,
+      "z": -2782.62,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/13563170590",
+      "name": "Kedai Pattimura",
+      "category": "cafe",
+      "x": -3265.02,
+      "z": -1588.53,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/13315743901",
+      "name": "Kedai Tikungan",
+      "category": "cafe",
+      "x": -2632.89,
+      "z": -2676.82,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "way/1579355420",
+      "name": "Kepolisian Resor Kota Sidoarjo",
+      "category": "police",
+      "x": -6326.08,
+      "z": -3325.47,
+      "tile": "-13_-7"
+    },
+    {
+      "id": "node/13563311851",
+      "name": "KFC",
+      "category": "fast_food",
+      "x": -2696.66,
+      "z": -2043.4,
+      "tile": "-6_-5"
+    },
+    {
+      "id": "node/13452034058",
+      "name": "KFC Sun City",
+      "category": "fast_food",
+      "x": -3254.18,
+      "z": -2692.9,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "way/636696415",
+      "name": "Klinik Medis Gelora",
+      "category": "clinic",
+      "x": -4200.89,
+      "z": -2659.78,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/4686720817",
+      "name": "Kompleks Batik Sidoarjo",
+      "category": "marketplace",
+      "x": -2695.84,
+      "z": -1826.35,
+      "tile": "-6_-4"
+    },
+    {
+      "id": "way/1578392372",
+      "name": "Kopi Kenangan",
+      "category": "cafe",
+      "x": -3115.32,
+      "z": -1704.99,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/13452625511",
+      "name": "Kopi Kenangan",
+      "category": "fast_food",
+      "x": -2377.41,
+      "z": -3596.15,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "way/307269981",
+      "name": "Lapangan Sepakbola Kapasan",
+      "category": "park",
+      "x": -3812.58,
+      "z": -1503.31,
+      "tile": "-8_-4"
+    },
+    {
+      "id": "node/13452625678",
+      "name": "LAWSON Coffee",
+      "category": "convenience",
+      "x": -2324.53,
+      "z": -3852.71,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13452618048",
+      "name": "LBC",
+      "category": "beauty",
+      "x": -2371,
+      "z": -3879.93,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13452618879",
+      "name": "LEKO",
+      "category": "restaurant",
+      "x": -2455.56,
+      "z": -3241.37,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/10965693723",
+      "name": "Lemah Putro",
+      "category": "place",
+      "x": -2964.58,
+      "z": -2335.36,
+      "tile": "-6_-5"
+    },
+    {
+      "id": "way/249861264",
+      "name": "Lembaga Pemasyarakatan Kelas II A Sidoarjo",
+      "category": "prison",
+      "x": -2845.74,
+      "z": -3024.19,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/4963508021",
+      "name": "Lik Mul SDA",
+      "category": "guest_house",
+      "x": -3080.15,
+      "z": -931.76,
+      "tile": "-7_-2"
+    },
+    {
+      "id": "way/300886158",
+      "name": "Lippo Plaza Sidoarjo",
+      "category": "mall",
+      "x": -4803.19,
+      "z": -3041.62,
+      "tile": "-10_-7"
+    },
+    {
+      "id": "way/620221978",
+      "name": "Madrasah Ibtidaiyah Nahdlatul Ulama (MINU) Sumput",
+      "category": "school",
+      "x": -6489.89,
+      "z": -3915.46,
+      "tile": "-13_-8"
+    },
+    {
+      "id": "way/1547479534",
+      "name": "Makam Islam Kelurahan Pucang",
+      "category": "grave_yard",
+      "x": -2805.52,
+      "z": -3461.65,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/249861263",
+      "name": "Masjid Agung Sidoarjo",
+      "category": "place_of_worship",
+      "x": -2794.54,
+      "z": -3083.93,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/611682908",
+      "name": "Masjid Al Amin",
+      "category": "place_of_worship",
+      "x": -7166.38,
+      "z": -2110.53,
+      "tile": "-15_-5"
+    },
+    {
+      "id": "node/12044197669",
+      "name": "Masjid Al Mubarok",
+      "category": "place_of_worship",
+      "x": -2278.78,
+      "z": -741.14,
+      "tile": "-5_-2"
+    },
+    {
+      "id": "node/12385709882",
+      "name": "MASJID AL-BADAR PECANTINGAN SEKARDANGAN",
+      "category": "place_of_worship",
+      "x": -1777.87,
+      "z": -933.48,
+      "tile": "-4_-2"
+    },
+    {
+      "id": "way/307257852",
+      "name": "Masjid Al-Falah",
+      "category": "place_of_worship",
+      "x": -3579.83,
+      "z": -1318.45,
+      "tile": "-8_-3"
+    },
+    {
+      "id": "way/1068923748",
+      "name": "Masjid Al-Furqon",
+      "category": "place_of_worship",
+      "x": -2099.06,
+      "z": -3467.41,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/13945171301",
+      "name": "Masjid Al-Furqon Taman Pinang",
+      "category": "place_of_worship",
+      "x": -3552.72,
+      "z": -1800.28,
+      "tile": "-8_-4"
+    },
+    {
+      "id": "node/9811579912",
+      "name": "Masjid Al-ikhlas",
+      "category": "place_of_worship",
+      "x": -1324.43,
+      "z": -2589.24,
+      "tile": "-3_-6"
+    },
+    {
+      "id": "node/13944628301",
+      "name": "Masjid At-Taqarrub Taman Pinang",
+      "category": "place_of_worship",
+      "x": -4020.44,
+      "z": -2162.55,
+      "tile": "-9_-5"
+    },
+    {
+      "id": "node/3205662715",
+      "name": "Masjid Baitul Maghfiroh",
+      "category": "place_of_worship",
+      "x": -8194.79,
+      "z": -4636.16,
+      "tile": "-17_-10"
+    },
+    {
+      "id": "node/12044561869",
+      "name": "Masjid Baitussalam Sekardangan",
+      "category": "place_of_worship",
+      "x": -2012.65,
+      "z": -1028.08,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/11938609969",
+      "name": "Masjid Cordoba Sidoarjo",
+      "category": "place_of_worship",
+      "x": -1944.23,
+      "z": -416,
+      "tile": "-4_-1"
+    },
+    {
+      "id": "node/12386342684",
+      "name": "Masjid Darus Salam",
+      "category": "place_of_worship",
+      "x": -2296.3,
+      "z": -436.64,
+      "tile": "-5_-1"
+    },
+    {
+      "id": "way/1551507880",
+      "name": "Masjid Fatkhussalam",
+      "category": "place_of_worship",
+      "x": -7045.52,
+      "z": -2394.55,
+      "tile": "-15_-5"
+    },
+    {
+      "id": "way/307260100",
+      "name": "Masjid Hidayatullah",
+      "category": "place_of_worship",
+      "x": -3515.94,
+      "z": -1130.37,
+      "tile": "-8_-3"
+    },
+    {
+      "id": "node/11877811680",
+      "name": "Masjid Mi'atul Hasanah",
+      "category": "place_of_worship",
+      "x": -7711.17,
+      "z": -2162.47,
+      "tile": "-16_-5"
+    },
+    {
+      "id": "way/307257911",
+      "name": "Masjid Muhajirin",
+      "category": "place_of_worship",
+      "x": -3697.89,
+      "z": -1003.96,
+      "tile": "-8_-3"
+    },
+    {
+      "id": "node/11936600769",
+      "name": "Masjid NUR ROCHMAN (LDII)",
+      "category": "place_of_worship",
+      "x": -784.7,
+      "z": -393.38,
+      "tile": "-2_-1"
+    },
+    {
+      "id": "node/14074940602",
+      "name": "Masjid Nurul Anwar BCF",
+      "category": "place_of_worship",
+      "x": -1841.55,
+      "z": -1814.81,
+      "tile": "-4_-4"
+    },
+    {
+      "id": "way/1338985967",
+      "name": "Masjid Nurul Ghina",
+      "category": "place_of_worship",
+      "x": -2056.42,
+      "z": -1567.99,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "way/302954013",
+      "name": "Masjid Pondok Mutiara Sidoarjo",
+      "category": "place_of_worship",
+      "x": -4784.87,
+      "z": -2273.17,
+      "tile": "-10_-5"
+    },
+    {
+      "id": "way/308202387",
+      "name": "Masjid Raya Baiturrahman Jati",
+      "category": "place_of_worship",
+      "x": -5132.49,
+      "z": -3094.91,
+      "tile": "-11_-7"
+    },
+    {
+      "id": "way/620221974",
+      "name": "Masjid Roudhotul Jannah",
+      "category": "place_of_worship",
+      "x": -6468.75,
+      "z": -3995.2,
+      "tile": "-13_-8"
+    },
+    {
+      "id": "node/4533402689",
+      "name": "MC Donald",
+      "category": "fast_food",
+      "x": -4178.94,
+      "z": -2705.39,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/11938601269",
+      "name": "MINI MARKET INSAN KAMIL",
+      "category": "convenience",
+      "x": -1882.78,
+      "z": -457.22,
+      "tile": "-4_-1"
+    },
+    {
+      "id": "way/472249818",
+      "name": "MINU Pucang",
+      "category": "school",
+      "x": -2392.74,
+      "z": -3386.34,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/10023919224",
+      "name": "Mitra 10 Jenggolo Sidoarjo",
+      "category": "hardware",
+      "x": -2475.16,
+      "z": -3416.76,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/13597121415",
+      "name": "MITRA SIDOARJO",
+      "category": "supermarket",
+      "x": -2711.28,
+      "z": -1349.21,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13506295498",
+      "name": "Mr Suprek",
+      "category": "fast_food",
+      "x": -4115.61,
+      "z": -2978.44,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/13411725045",
+      "name": "Msglow",
+      "category": "beauty",
+      "x": -2380.39,
+      "z": -3823.89,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "way/640433157",
+      "name": "MTS Negeri 1 Sidoarjo",
+      "category": "school",
+      "x": -1324.24,
+      "z": -3697.91,
+      "tile": "-3_-8"
+    },
+    {
+      "id": "way/472076260",
+      "name": "Museum Empu Tantular",
+      "category": "museum",
+      "x": -2436.69,
+      "z": -4421.02,
+      "tile": "-5_-9"
+    },
+    {
+      "id": "node/11877689065",
+      "name": "Mushola Al-Bajuri",
+      "category": "place_of_worship",
+      "x": -7570.76,
+      "z": -2168.57,
+      "tile": "-16_-5"
+    },
+    {
+      "id": "node/12386395442",
+      "name": "Musholla",
+      "category": "place_of_worship",
+      "x": -2239.01,
+      "z": -1028.35,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/7951413483",
+      "name": "Musholla Jabal An-Nur",
+      "category": "place_of_worship",
+      "x": -1668.67,
+      "z": -3534.29,
+      "tile": "-4_-8"
+    },
+    {
+      "id": "way/620221977",
+      "name": "Mushollah Al Mubarokah",
+      "category": "place_of_worship",
+      "x": -6352.5,
+      "z": -4285.82,
+      "tile": "-13_-9"
+    },
+    {
+      "id": "way/620221976",
+      "name": "Mushollah Baitus Salam",
+      "category": "place_of_worship",
+      "x": -6376.82,
+      "z": -4128.61,
+      "tile": "-13_-9"
+    },
+    {
+      "id": "node/13452625512",
+      "name": "Nice Optik",
+      "category": "optician",
+      "x": -1841.7,
+      "z": -3092.67,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/13563315311",
+      "name": "Nina Bakery",
+      "category": "bakery",
+      "x": -3146.19,
+      "z": -1554.53,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "way/1590391345",
+      "name": "O!Save Raya Sungon",
+      "category": "convenience",
+      "x": -6939.24,
+      "z": -2108.13,
+      "tile": "-14_-5"
+    },
+    {
+      "id": "node/13452619616",
+      "name": "OLXmobbi",
+      "category": "car",
+      "x": -2357.9,
+      "z": -3742.81,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/6799192086",
+      "name": "omah bu feling",
+      "category": "monument",
+      "x": -1457.03,
+      "z": -1858.79,
+      "tile": "-3_-4"
+    },
+    {
+      "id": "way/636697422",
+      "name": "OYO 1043 Sofie Syariah",
+      "category": "hotel",
+      "x": -4558.68,
+      "z": -2252.97,
+      "tile": "-10_-5"
+    },
+    {
+      "id": "node/6799229385",
+      "name": "pak bambang",
+      "category": "apartment",
+      "x": -1237.08,
+      "z": -1877.83,
+      "tile": "-3_-4"
+    },
+    {
+      "id": "node/13506337422",
+      "name": "Pangsit MieJS",
+      "category": "fast_food",
+      "x": -4412.9,
+      "z": -2744.95,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "way/1590392361",
+      "name": "Parkir Ojek Online",
+      "category": "motorcycle_parking",
+      "x": -4683.94,
+      "z": -2938.86,
+      "tile": "-10_-6"
+    },
+    {
+      "id": "node/4533402790",
+      "name": "Pazkul",
+      "category": "cafe",
+      "x": -5074.8,
+      "z": -3911.07,
+      "tile": "-11_-8"
+    },
+    {
+      "id": "node/10023902138",
+      "name": "Pendopo Alun-Alun Sidoarjo",
+      "category": "park",
+      "x": -2637.82,
+      "z": -3131.33,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/1578771859",
+      "name": "Pertamina",
+      "category": "fuel",
+      "x": -3206.56,
+      "z": -835.67,
+      "tile": "-7_-2"
+    },
+    {
+      "id": "way/472227471",
+      "name": "Pesantren Progresif Bumi Shalawat",
+      "category": "school",
+      "x": -8568.97,
+      "z": -2509.14,
+      "tile": "-18_-6"
+    },
+    {
+      "id": "node/13945176101",
+      "name": "PG-TK Al-Furqon",
+      "category": "kindergarten",
+      "x": -3521.37,
+      "z": -1783.89,
+      "tile": "-8_-4"
+    },
+    {
+      "id": "way/1577930105",
+      "name": "Pilar Sport Center",
+      "category": "sports_centre",
+      "x": -922.28,
+      "z": -1624.18,
+      "tile": "-2_-4"
+    },
+    {
+      "id": "node/14383048194",
+      "name": "Pizza Hut",
+      "category": "restaurant",
+      "x": -3265.65,
+      "z": -2695.07,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/12397893524",
+      "name": "PMI Kabupaten Sidoarjo",
+      "category": "social_facility",
+      "x": -2607.55,
+      "z": -2763.32,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/4664680624",
+      "name": "Politeknik Kesehatan Surabaya",
+      "category": "school",
+      "x": -3955.92,
+      "z": -2688.34,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "way/472250511",
+      "name": "Polres Sidoarjo",
+      "category": "police",
+      "x": -2204.45,
+      "z": -2469.05,
+      "tile": "-5_-5"
+    },
+    {
+      "id": "node/9824130093",
+      "name": "Pondok Jati",
+      "category": "place",
+      "x": -4362.19,
+      "z": -2826.84,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/9824221438",
+      "name": "Pondok Mutiara",
+      "category": "place",
+      "x": -4351.66,
+      "z": -2793.24,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/12397893589",
+      "name": "POSKO PMI Kabupaten Sidoarjo",
+      "category": "social_facility",
+      "x": -2593.21,
+      "z": -2752.15,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/13452638502",
+      "name": "Potong Rambut",
+      "category": "hairdresser",
+      "x": -1820.24,
+      "z": -3060.73,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/13597117828",
+      "name": "PRIMA",
+      "category": "bank",
+      "x": -2693.6,
+      "z": -1453.72,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13563312175",
+      "name": "Prima Jaya Seragam Sekolah",
+      "category": "clothes",
+      "x": -3288.99,
+      "z": -1592.92,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/13452619617",
+      "name": "Pujasera",
+      "category": "fast_food",
+      "x": -2103.53,
+      "z": -3149.3,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "node/11937413069",
+      "name": "Puskesmas Sekardangan",
+      "category": "hospital",
+      "x": -2097.97,
+      "z": -1056.68,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/4664680622",
+      "name": "Puskesmas Sidoarjo",
+      "category": "hospital",
+      "x": -2888.94,
+      "z": -3217.6,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/4674016744",
+      "name": "Puskesmas Urangagung",
+      "category": "hospital",
+      "x": -6158.3,
+      "z": -3505.43,
+      "tile": "-13_-8"
+    },
+    {
+      "id": "node/9818910946",
+      "name": "Ramayana Department Store Mall Sidoarjo",
+      "category": "mall",
+      "x": -3043.3,
+      "z": -2493.36,
+      "tile": "-7_-5"
+    },
+    {
+      "id": "way/300885951",
+      "name": "Ramayana Mall",
+      "category": "parking",
+      "x": -3006.15,
+      "z": -2434.88,
+      "tile": "-7_-5"
+    },
+    {
+      "id": "node/13597152541",
+      "name": "RAWON Mojopahit",
+      "category": "restaurant",
+      "x": -2658.27,
+      "z": -1485.3,
+      "tile": "-6_-3"
+    },
+    {
+      "id": "node/13563312176",
+      "name": "Remaja",
+      "category": "supermarket",
+      "x": -3072.22,
+      "z": -1812.6,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/13506371867",
+      "name": "Rice Bowl Monster",
+      "category": "fast_food",
+      "x": -4114.01,
+      "z": -2993.59,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/13452617315",
+      "name": "Roaster Coffee",
+      "category": "cafe",
+      "x": -2221.41,
+      "z": -3208.79,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "way/359257452",
+      "name": "Rodalink",
+      "category": "bicycle",
+      "x": -3658.47,
+      "z": -2677.83,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "node/13452624295",
+      "name": "Roti O",
+      "category": "fast_food",
+      "x": -2373.49,
+      "z": -3608.42,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "way/1552942508",
+      "name": "Roti'O",
+      "category": "bakery",
+      "x": -4217.8,
+      "z": -1990.87,
+      "tile": "-9_-4"
+    },
+    {
+      "id": "way/249861270",
+      "name": "RSUD R.T. Notopuro Sidoarjo",
+      "category": "hospital",
+      "x": -2870.03,
+      "z": -974.45,
+      "tile": "-6_-2"
+    },
+    {
+      "id": "way/308202386",
+      "name": "Rumah Sakit Delta Surya",
+      "category": "hospital",
+      "x": -4439.08,
+      "z": -2940.98,
+      "tile": "-9_-6"
+    },
+    {
+      "id": "node/4664659144",
+      "name": "Rumah Sakit DKT Sidoarjo",
+      "category": "hospital",
+      "x": -2774.26,
+      "z": -3213.58,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/783792581",
+      "name": "Rumah Sakit Islam Siti Hajar",
+      "category": "hospital",
+      "x": -2194.76,
+      "z": -1795.78,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "node/12037920569",
+      "name": "Rumah Sakit Umum Jasem",
+      "category": "hospital",
+      "x": -2195.79,
+      "z": -1601.58,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "node/13516402569",
+      "name": "Sambel Uleg Surabaya",
+      "category": "restaurant",
+      "x": -3065.64,
+      "z": -2323.74,
+      "tile": "-7_-5"
+    },
+    {
+      "id": "way/638302268",
+      "name": "Sari Rasa",
+      "category": "restaurant",
+      "x": -1605.84,
+      "z": -614.08,
+      "tile": "-4_-2"
+    },
+    {
+      "id": "way/638658712",
+      "name": "SD Cendekia Sidoarjo",
+      "category": "school",
+      "x": -3006.98,
+      "z": -822.05,
+      "tile": "-7_-2"
+    },
+    {
+      "id": "node/12037881569",
+      "name": "SD Islam Wahid Hasyim",
+      "category": "school",
+      "x": -2201.45,
+      "z": -1062.69,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/9818804181",
+      "name": "SD Katolik Untung Suropati Sidoarjo II Yayasan Yohanes Gabriel Sidoarjo",
+      "category": "school",
+      "x": -3540.1,
+      "z": -2925.81,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "node/9813590650",
+      "name": "SD Muhammadiyah 2 Sidoarjo",
+      "category": "school",
+      "x": -2877.38,
+      "z": -1855.65,
+      "tile": "-6_-4"
+    },
+    {
+      "id": "node/11938592669",
+      "name": "SDIT Insan Kamil",
+      "category": "school",
+      "x": -1911.15,
+      "z": -429.55,
+      "tile": "-4_-1"
+    },
+    {
+      "id": "way/474797800",
+      "name": "SDN 1 Pucang",
+      "category": "school",
+      "x": -2522.14,
+      "z": -3307.39,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/474797803",
+      "name": "SDN 3 Pucang",
+      "category": "school",
+      "x": -2544.99,
+      "z": -3173.89,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/4674016745",
+      "name": "SDN Cemengkalang",
+      "category": "school",
+      "x": -6123.75,
+      "z": -3493.84,
+      "tile": "-13_-7"
+    },
+    {
+      "id": "node/12037843469",
+      "name": "SDN Gebang 1",
+      "category": "school",
+      "x": -1231.54,
+      "z": -522.87,
+      "tile": "-3_-2"
+    },
+    {
+      "id": "way/640776589",
+      "name": "SDN Pucang 2 Sidoarjo",
+      "category": "school",
+      "x": -2536.9,
+      "z": -3203.65,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/474797802",
+      "name": "SDN Pucang 4",
+      "category": "school",
+      "x": -2560.62,
+      "z": -3204.42,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "node/11938637269",
+      "name": "SDN Sekardangan",
+      "category": "school",
+      "x": -1867.96,
+      "z": -1022.39,
+      "tile": "-4_-3"
+    },
+    {
+      "id": "way/620221979",
+      "name": "SDN Sumput",
+      "category": "school",
+      "x": -6249.34,
+      "z": -4270.82,
+      "tile": "-13_-9"
+    },
+    {
+      "id": "way/300886476",
+      "name": "Sekolah Anak Bangsa Indonesia",
+      "category": "kindergarten",
+      "x": -2728.65,
+      "z": -2534.1,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "node/5374511820",
+      "name": "Sekolah Anak Bangsa Indonesia",
+      "category": "kindergarten",
+      "x": -2727.52,
+      "z": -2535.98,
+      "tile": "-6_-6"
+    },
+    {
+      "id": "way/1429440648",
+      "name": "Sekolah Insan Cendekia Mandiri",
+      "category": "school",
+      "x": -6560.69,
+      "z": -4728.48,
+      "tile": "-14_-10"
+    },
+    {
+      "id": "node/534580970",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3192.48,
+      "z": -1979.1,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/3710340345",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3226.36,
+      "z": -1779.91,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/3710340362",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3210.35,
+      "z": -1870.02,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/3710340373",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3197.77,
+      "z": -1979.66,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/3710340387",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3216.01,
+      "z": -1778.41,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/3710340413",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3203.01,
+      "z": -1980.12,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/12192830509",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3220.73,
+      "z": -1779.21,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/12369816478",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3209.38,
+      "z": -1980.33,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/12369816479",
+      "name": "Sidoarjo",
+      "category": "place",
+      "x": -3211.08,
+      "z": -1777.44,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/10141966433",
+      "name": "Siriwijaya",
+      "category": "restaurant",
+      "x": -2026.55,
+      "z": -1568.16,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "way/1577930106",
+      "name": "SMA Cendekia Sidoarjo",
+      "category": "school",
+      "x": -686.07,
+      "z": -1533.77,
+      "tile": "-2_-4"
+    },
+    {
+      "id": "way/1547257894",
+      "name": "SMA Negeri 3 Sidoarjo",
+      "category": "school",
+      "x": -2209.88,
+      "z": -1269.88,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/12037904769",
+      "name": "SMA Negeri 3 Sidoarjo",
+      "category": "school",
+      "x": -2141.53,
+      "z": -1246.84,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "way/473246170",
+      "name": "SMAN 4 Sidoarjo",
+      "category": "school",
+      "x": -6231.01,
+      "z": -2967.94,
+      "tile": "-13_-6"
+    },
+    {
+      "id": "node/13452625679",
+      "name": "Smart Auto Care",
+      "category": "car_wash",
+      "x": -2375.21,
+      "z": -3600.79,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/11938623869",
+      "name": "SMK TELKOM SIDOARJO",
+      "category": "school",
+      "x": -1872.47,
+      "z": -790.61,
+      "tile": "-4_-2"
+    },
+    {
+      "id": "node/10057338315",
+      "name": "SMK YPM 8 Sidoarjo",
+      "category": "school",
+      "x": -6676.36,
+      "z": -5567.97,
+      "tile": "-14_-12"
+    },
+    {
+      "id": "way/472250513",
+      "name": "SMKN 1 Sidoarjo",
+      "category": "school",
+      "x": -1999.85,
+      "z": -2417.43,
+      "tile": "-4_-5"
+    },
+    {
+      "id": "node/4686720819",
+      "name": "SMP / MA / SMK Walisongo",
+      "category": "school",
+      "x": -2029.36,
+      "z": -1794.63,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "node/4673999136",
+      "name": "SMP / SMA Insan Cendekia Mandiri",
+      "category": "school",
+      "x": -6646.55,
+      "z": -4793.89,
+      "tile": "-14_-10"
+    },
+    {
+      "id": "way/638450630",
+      "name": "SMP Islam Sidoarjo",
+      "category": "school",
+      "x": -3339.02,
+      "z": -2498.2,
+      "tile": "-7_-5"
+    },
+    {
+      "id": "way/249861269",
+      "name": "SMP Negeri 1 Sidoarjo",
+      "category": "school",
+      "x": -3928.52,
+      "z": -3418.62,
+      "tile": "-8_-7"
+    },
+    {
+      "id": "node/5029098724",
+      "name": "SMP NEGERI 2 SIDOARJO",
+      "category": "school",
+      "x": -3942,
+      "z": -3255.43,
+      "tile": "-8_-7"
+    },
+    {
+      "id": "node/12037951169",
+      "name": "SMP Negeri 6 Sidoarjo",
+      "category": "school",
+      "x": -597.06,
+      "z": -2444.49,
+      "tile": "-2_-5"
+    },
+    {
+      "id": "node/12037928070",
+      "name": "SMP PGRI 16 Sidoarjo",
+      "category": "school",
+      "x": -2149.1,
+      "z": -1892.05,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "node/9834777095",
+      "name": "SMP PGRI 9 Sidoarjo",
+      "category": "school",
+      "x": -5548.8,
+      "z": -3007.27,
+      "tile": "-12_-7"
+    },
+    {
+      "id": "node/11938592670",
+      "name": "SMPIT Insan Kamil Sidoarjo",
+      "category": "school",
+      "x": -1934.87,
+      "z": -443.49,
+      "tile": "-4_-1"
+    },
+    {
+      "id": "node/4674046960",
+      "name": "SMPK Untung Suropati",
+      "category": "school",
+      "x": -3533.18,
+      "z": -2935.69,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "node/4664681193",
+      "name": "SMPN 3 Sidoarjo",
+      "category": "school",
+      "x": -2059.83,
+      "z": -1832.64,
+      "tile": "-5_-4"
+    },
+    {
+      "id": "way/473246169",
+      "name": "SMPN 4 Sidoarjo",
+      "category": "school",
+      "x": -6460.92,
+      "z": -3042.33,
+      "tile": "-13_-7"
+    },
+    {
+      "id": "node/4664659150",
+      "name": "SMPN 5 Sidoarjo",
+      "category": "school",
+      "x": -2234.07,
+      "z": -2861.93,
+      "tile": "-5_-6"
+    },
+    {
+      "id": "node/4674022371",
+      "name": "SPBU 54-61224",
+      "category": "fuel",
+      "x": -5535.38,
+      "z": -3240.65,
+      "tile": "-12_-7"
+    },
+    {
+      "id": "node/4674046961",
+      "name": "SPBU 54-61244",
+      "category": "fuel",
+      "x": -3663.1,
+      "z": -2695.59,
+      "tile": "-8_-6"
+    },
+    {
+      "id": "node/4686720820",
+      "name": "SPBU 54-61260",
+      "category": "fuel",
+      "x": -2050.5,
+      "z": -1440.95,
+      "tile": "-5_-3"
+    },
+    {
+      "id": "node/4664659138",
+      "name": "SPBU 54.612.49 Pucang",
+      "category": "fuel",
+      "x": -2642.82,
+      "z": -3411.16,
+      "tile": "-6_-7"
+    },
+    {
+      "id": "way/1550057447",
+      "name": "SPBU Pertamina 54.612.14 Lebo",
+      "category": "fuel",
+      "x": -7459.42,
+      "z": -2657.06,
+      "tile": "-15_-6"
+    },
+    {
+      "id": "node/4664659131",
+      "name": "SPBU Pertamina 54.612.36 - Jenggolo",
+      "category": "fuel",
+      "x": -2385.09,
+      "z": -3607.21,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "node/13563275755",
+      "name": "SPBU Pertamina 54.612.50 Jalan Diponegoro",
+      "category": "fuel",
+      "x": -2910.29,
+      "z": -2403.64,
+      "tile": "-6_-5"
+    },
+    {
+      "id": "way/367072983",
+      "name": "Stasiun Sidoarjo",
+      "category": "place",
+      "x": -3189.93,
+      "z": -1857.99,
+      "tile": "-7_-4"
+    },
+    {
+      "id": "node/13452498667",
+      "name": "Sun City Apartment",
+      "category": "apartment",
+      "x": -3256.14,
+      "z": -2755.36,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/10965608032",
+      "name": "Sun City I",
+      "category": "place",
+      "x": -3467.55,
+      "z": -2610.04,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "way/300885954",
+      "name": "Sun City Mall",
+      "category": "mall",
+      "x": -3355.17,
+      "z": -2710.53,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "way/300885959",
+      "name": "Sun City Mall Car Park",
+      "category": "parking",
+      "x": -3388.12,
+      "z": -2664.39,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/9818933646",
+      "name": "Suncity Plaza",
+      "category": "mall",
+      "x": -3311.19,
+      "z": -2675.29,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/10023922611",
+      "name": "Superindo - Jenggolo",
+      "category": "supermarket",
+      "x": -2352.44,
+      "z": -3644.07,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "way/1068923749",
+      "name": "Taman Bukit Kismadani",
+      "category": "park",
+      "x": -2047.78,
+      "z": -3455.12,
+      "tile": "-5_-7"
+    },
+    {
+      "id": "way/249861259",
+      "name": "Taman Makam Pahlawan",
+      "category": "grave_yard",
+      "x": -3251.88,
+      "z": -2520.42,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/4193081227",
+      "name": "Taman Pinang Indah",
+      "category": "park",
+      "x": -3900.59,
+      "z": -2060.15,
+      "tile": "-8_-5"
+    },
+    {
+      "id": "way/1300449979",
+      "name": "Taman Tanjung Puri",
+      "category": "park",
+      "x": -104.44,
+      "z": -2335.59,
+      "tile": "-1_-5"
+    },
+    {
+      "id": "node/13452637179",
+      "name": "Tambal Ban",
+      "category": "motorcycle_repair",
+      "x": -1854.75,
+      "z": -3086.48,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/13452643005",
+      "name": "Tambal Ban",
+      "category": "motorcycle_repair",
+      "x": -1852.35,
+      "z": -3073.79,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "way/1578771860",
+      "name": "Terminal Larangan",
+      "category": "bus_station",
+      "x": -3224.35,
+      "z": -772.07,
+      "tile": "-7_-2"
+    },
+    {
+      "id": "way/300885953",
+      "name": "The Sun Hotel",
+      "category": "hotel",
+      "x": -3492.9,
+      "z": -2709.79,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/14127383333",
+      "name": "Titik Nol Lebo",
+      "category": "food_court",
+      "x": -7211.8,
+      "z": -1937.08,
+      "tile": "-15_-4"
+    },
+    {
+      "id": "way/620221969",
+      "name": "TK Dharma Wanita Sumput",
+      "category": "kindergarten",
+      "x": -6230.87,
+      "z": -4345.01,
+      "tile": "-13_-9"
+    },
+    {
+      "id": "node/11938594369",
+      "name": "TKIT INSAN KAMIL",
+      "category": "school",
+      "x": -1889.01,
+      "z": -480.01,
+      "tile": "-4_-1"
+    },
+    {
+      "id": "node/10269157888",
+      "name": "Toko Kaca TrijayaGlass",
+      "category": "supermarket",
+      "x": -614.48,
+      "z": -1289.43,
+      "tile": "-2_-3"
+    },
+    {
+      "id": "node/12397886771",
+      "name": "UDD PMI Kabupaten Sidoarjo",
+      "category": "blood_bank",
+      "x": -4974.64,
+      "z": -3084.99,
+      "tile": "-10_-7"
+    },
+    {
+      "id": "way/1577930151",
+      "name": "Universitas Nahdlatul Ulama Sidoarjo",
+      "category": "university",
+      "x": -450.35,
+      "z": -1069.11,
+      "tile": "-1_-3"
+    },
+    {
+      "id": "way/474789047",
+      "name": "Universitas PGRI Delta",
+      "category": "university",
+      "x": -1465.03,
+      "z": -4235.41,
+      "tile": "-3_-9"
+    },
+    {
+      "id": "way/642298152",
+      "name": "UPT Pengembangan Agribisnis Tanaman Pangan dan Hortikultura",
+      "category": "research",
+      "x": -8232.11,
+      "z": -2705.11,
+      "tile": "-17_-6"
+    },
+    {
+      "id": "node/13452617453",
+      "name": "VIVA Apotik",
+      "category": "pharmacy",
+      "x": -1797.06,
+      "z": -3068.34,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/13452638134",
+      "name": "Warung Langgeng",
+      "category": "general",
+      "x": -1814.72,
+      "z": -3056.8,
+      "tile": "-4_-7"
+    },
+    {
+      "id": "node/14234839853",
+      "name": "Watsons",
+      "category": "pharmacy",
+      "x": -3282.03,
+      "z": -2698.65,
+      "tile": "-7_-6"
+    },
+    {
+      "id": "node/13452618779",
+      "name": "YAMAHA motor",
+      "category": "motorcycle_repair",
+      "x": -2314.85,
+      "z": -3928.96,
+      "tile": "-5_-8"
+    },
+    {
+      "id": "way/702106203",
+      "name": "Yayasan Paratha Bhakti",
+      "category": "school",
+      "x": 313.52,
+      "z": -779.66,
+      "tile": "0_-2"
+    }
+  ],
   "totals": {
     "tiles": 266,
     "road_features": 5209,
