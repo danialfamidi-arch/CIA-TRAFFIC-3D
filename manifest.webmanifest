@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "CIA TRAFFIC 3D — Sidoarjo",
+  "short_name": "CIA TRAFFIC 3D",
+  "description": "Simulator motor 3D kota Sidoarjo.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "icons": [
+    {
+      "src": "./public/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
