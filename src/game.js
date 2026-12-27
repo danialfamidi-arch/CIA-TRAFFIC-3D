@@ -5,7 +5,7 @@ const state = {
   index:null, scene:null, camera:null, renderer:null, bike:null,
   worldTiles:new Map(), requested:new Set(), roadIds:new Set(), roadRoot:null,
   trafficRoot:null,trafficPaths:[],trafficPathIds:new Set(),trafficSpawned:new Set(),trafficVehicles:[],trafficSpawnTimer:0,
-  landmarks:[],missions:[],missionIndex:0,missionTarget:null,missionMarker:null,missionUiTimer:0,
+  landmarks:[],missions:[],missionIndex:0,missionTarget:null,missionMarker:null,missionUiTimer:0,landmarkModels:new Set(),
   mode:"career",
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
@@ -156,6 +156,67 @@ function addBuilding(tile,b){
   const color=buildingColor(b.kind);
   if(!tile.buildingBatches.has(color))tile.buildingBatches.set(color,[]);
   tile.buildingBatches.get(color).push(geometry);
+  collectFacadeDetails(tile,ring,height,b.kind);
+}
+function collectFacadeDetails(tile,ring,height,kind){
+  if(!tile.facadeDetails)return;
+  let cx=0,cz=0;for(const p of ring){cx+=p[0];cz+=p[1];}
+  cx/=ring.length;cz/=ring.length;
+  const floors=Math.max(1,Math.min(18,Math.floor((height-1.1)/3.15)));
+  for(let i=0;i<ring.length-1;i++){
+    const a=ring[i],b=ring[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+    if(len<4.8)continue;
+    const mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
+    let nx=-dz/len,nz=dx/len;
+    if(nx*(cx-mx)+nz*(cz-mz)>0){nx=-nx;nz=-nz;}
+    const yaw=Math.atan2(nx,nz);
+    const cols=Math.max(1,Math.min(14,Math.floor(len/3.15)));
+    for(let floor=0;floor<floors;floor++){
+      const y=1.55+floor*3.05;
+      for(let col=0;col<cols;col++){
+        const along=(col+.5)*len/cols;
+        const x=a[0]+dx/len*along+nx*.09;
+        const z=a[1]+dz/len*along+nz*.09;
+        const dummy=new THREE.Object3D();
+        dummy.position.set(x,y,z);dummy.rotation.y=yaw;
+        dummy.scale.set(Math.min(1.3,len/cols*.48),1.05,.1);dummy.updateMatrix();
+        tile.facadeDetails.glass.push(dummy.matrix.clone());
+        dummy.position.set(x-nx*.08,y,z-nz*.08);
+        dummy.scale.set(Math.min(1.48,len/cols*.55),1.28,.14);dummy.updateMatrix();
+        tile.facadeDetails.frames.push(dummy.matrix.clone());
+      }
+    }
+    const cornice=new THREE.Object3D();
+    cornice.position.set(mx,height+.12,mz);cornice.rotation.y=yaw;
+    cornice.scale.set(len,.22,.24);cornice.updateMatrix();
+    tile.facadeDetails.cornices.push(cornice.matrix.clone());
+    if(["commercial","retail","shop","warehouse"].includes(String(kind).toLowerCase())){
+      const canopy=new THREE.Object3D();
+      canopy.position.set(mx,3.05,mz);canopy.rotation.y=yaw;
+      canopy.scale.set(Math.min(len,12),.18,.95);canopy.updateMatrix();
+      tile.facadeDetails.awnings.push(canopy.matrix.clone());
+    }
+  }
+}
+function addFacadeBatches(tile){
+  const offsetX=tile.tx*state.index.tile_size_m,offsetZ=tile.tz*state.index.tile_size_m;
+  const add=(key,geometry,material)=>{
+    const matrices=tile.facadeDetails[key];if(!matrices.length)return;
+    const mesh=new THREE.InstancedMesh(geometry,material,matrices.length);
+    matrices.forEach((matrix,i)=>mesh.setMatrixAt(i,matrix));
+    mesh.instanceMatrix.needsUpdate=true;
+    mesh.position.set(offsetX,0,offsetZ);mesh.castShadow=false;mesh.receiveShadow=true;tile.group.add(mesh);
+  };
+  add("frames",new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xe3ddcf,roughness:.8}));
+  const glass=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x7095a2,metalness:.28,roughness:.22}),tile.facadeDetails.glass.length);
+  tile.facadeDetails.glass.forEach((matrix,i)=>{
+    glass.setMatrixAt(i,matrix);
+    glass.setColorAt(i,new THREE.Color([0x5b8798,0x7699a4,0x466b7e,0x91aeb5][i%4]));
+  });
+  glass.instanceMatrix.needsUpdate=true;if(glass.instanceColor)glass.instanceColor.needsUpdate=true;
+  glass.position.set(offsetX,0,offsetZ);tile.group.add(glass);
+  add("cornices",new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xddd7c8,roughness:.86}));
+  add("awnings",new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x9a5138,roughness:.8}));
 }
 function mergeTileBuildingBatches(tile){
   for(const [color,geometries] of tile.buildingBatches){
@@ -204,37 +265,85 @@ function mergeGeometryList(geometries){
   return merged;
 }
 function addGreenArea(tile,area){
-  const ring=area.rings?.[0];
-  if(!ring||ring.length<4)return;
-  const shape=new THREE.Shape();
-  shape.moveTo(ring[0][0],-ring[0][1]);
+  const ring=area.rings?.[0];if(!ring||ring.length<4)return;
+  const shape=new THREE.Shape();shape.moveTo(ring[0][0],-ring[0][1]);
   for(let i=1;i<ring.length;i++)shape.lineTo(ring[i][0],-ring[i][1]);
   shape.closePath();
-  const geometry=new THREE.ShapeGeometry(shape);
-  geometry.rotateX(-Math.PI/2);
-  const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:0x567d50,roughness:1,side:THREE.DoubleSide}));
-  mesh.position.set(tile.tx*state.index.tile_size_m,.015,tile.tz*state.index.tile_size_m);
-  tile.group.add(mesh);
-  const samples=[.18,.42,.68,.86];
-  for(const t of samples){
-    const point=ring[Math.min(ring.length-2,Math.floor(t*(ring.length-1)))];
-    addTree(tile,point[0],point[1],.75+((Math.floor(t*100)%3)*.12));
+  const geometry=new THREE.ShapeGeometry(shape);geometry.rotateX(-Math.PI/2);
+  const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:0x50774a,roughness:1,side:THREE.DoubleSide}));
+  mesh.position.set(tile.tx*state.index.tile_size_m,.015,tile.tz*state.index.tile_size_m);tile.group.add(mesh);
+  let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
+  for(const p of ring){minX=Math.min(minX,p[0]);maxX=Math.max(maxX,p[0]);minZ=Math.min(minZ,p[1]);maxZ=Math.max(maxZ,p[1]);}
+  const count=Math.min(16,Math.max(7,Math.floor(ring.length/3)));
+  for(let i=0;i<count;i++){
+    const seed=(i+1)*17.17;
+    const x=minX+(Math.sin(seed*2.1)*.5+.5)*(maxX-minX);
+    const z=minZ+(Math.cos(seed*1.7)*.5+.5)*(maxZ-minZ);
+    addTree(tile,x,z,.85+(i%4)*.13);
   }
 }
 function addTree(tile,x,z,scale=1){
   const tree=new THREE.Group();
-  const trunk=new THREE.Mesh(
-    new THREE.CylinderGeometry(.13*scale,.2*scale,2.2*scale,6),
-    new THREE.MeshStandardMaterial({color:0x6b4a32,roughness:1})
-  );
-  trunk.position.y=1.1*scale;tree.add(trunk);
-  const crown=new THREE.Mesh(
-    new THREE.ConeGeometry(1.05*scale,2.8*scale,7),
-    new THREE.MeshStandardMaterial({color:0x376b43,roughness:1})
-  );
-  crown.position.y=3.05*scale;crown.castShadow=true;tree.add(crown);
-  tree.position.set(tile.tx*state.index.tile_size_m+x,0,tile.tz*state.index.tile_size_m+z);
-  tile.group.add(tree);
+  const trunkMat=new THREE.MeshStandardMaterial({color:0x765039,roughness:.95});
+  const leafMats=[0x356c43,0x477f4b,0x5a8b50].map(color=>new THREE.MeshStandardMaterial({color,roughness:1}));
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*scale,.23*scale,3.1*scale,9),trunkMat);
+  trunk.position.y=1.55*scale;tree.add(trunk);
+  for(let i=0;i<3;i++){
+    const branch=new THREE.Mesh(new THREE.CylinderGeometry(.055*scale,.09*scale,1.55*scale,6),trunkMat);
+    branch.position.set((i-1)*.27*scale,2.45*scale,-.04*scale);branch.rotation.z=(i-1)*-.42;tree.add(branch);
+  }
+  const blobs=[[0,3.55,0,1.25],[.72,3.3,.12,.88],[-.7,3.38,-.08,.94],[.18,4.05,-.38,.9],[-.28,3.92,.4,.86],[.02,3.18,.68,.72]];
+  blobs.forEach((b,i)=>{
+    const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(b[3]*scale,2),leafMats[i%leafMats.length]);
+    crown.position.set(b[0]*scale,b[1]*scale,b[2]*scale);crown.scale.set(1.08,.92,.98);crown.castShadow=true;tree.add(crown);
+  });
+  tree.position.set(tile.tx*state.index.tile_size_m+x,0,tile.tz*state.index.tile_size_m+z);tile.group.add(tree);
+}
+function addLandmarkStructure(name,x,z){
+  const key=String(name||"").toLowerCase();if(!key)return;
+  const canonical=key.includes("masjid agung")?"masjid-agung":/alun[- ]alun sidoarjo/.test(key)?"jayandaru":"";
+  if(!canonical||state.landmarkModels.has(canonical))return;
+  state.landmarkModels.add(canonical);
+  const root=new THREE.Group();
+  const ivory=new THREE.MeshStandardMaterial({color:0xe9e2cf,roughness:.82});
+  const white=new THREE.MeshStandardMaterial({color:0xf6f0df,roughness:.74});
+  const redRoof=new THREE.MeshStandardMaterial({color:0x913f32,roughness:.78});
+  const darkGlass=new THREE.MeshStandardMaterial({color:0x385d69,metalness:.28,roughness:.22});
+  const gold=new THREE.MeshStandardMaterial({color:0xc6a04d,metalness:.58,roughness:.28});
+  const green=new THREE.MeshStandardMaterial({color:0x327348,roughness:1});
+  const add=(geo,mat,px,py,pz,rx=0,ry=0,rz=0)=>{
+    const mesh=new THREE.Mesh(geo,mat);mesh.position.set(px,py,pz);mesh.rotation.set(rx,ry,rz);
+    mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh;
+  };
+  if(canonical==="masjid-agung"){
+    add(new THREE.BoxGeometry(34,9,25),ivory,0,5,0);
+    add(new THREE.BoxGeometry(38,1.1,29),white,0,1,0);
+    add(new THREE.ConeGeometry(19,8.5,4),redRoof,0,13.6,0,0,Math.PI/4);
+    add(new THREE.BoxGeometry(13,3,7),white,0,9,-15);
+    for(let i=-3;i<=3;i++){
+      const xx=i*3.8;add(new THREE.CylinderGeometry(.34,.42,7.2,12),white,xx,4.6,-13.2);
+      add(new THREE.TorusGeometry(.9,.16,8,20,Math.PI),gold,xx,7.7,-13.2,Math.PI/2,0,0);
+    }
+    for(const xx of [-12,-4,4,12])add(new THREE.BoxGeometry(1.6,4.5,.32),darkGlass,xx,5.5,-12.63);
+    add(new THREE.CylinderGeometry(1.55,2.15,23,12),white,23,11.5,-7);
+    add(new THREE.CylinderGeometry(2.15,2.15,1.3,12),gold,23,21.5,-7);
+    add(new THREE.CylinderGeometry(2.6,1.9,2.1,8),ivory,23,24,-7);
+    add(new THREE.SphereGeometry(.65,14,10),gold,23,25.4,-7);
+    add(new THREE.BoxGeometry(40,.6,32),white,0,.25,0);
+  }else{
+    // Monumental centerpiece inspired by the documented Jayandaru landmark photo.
+    add(new THREE.CylinderGeometry(7,8,.7,32),ivory,0,.35,0);
+    add(new THREE.CylinderGeometry(4.6,5.8,1.3,24),white,0,1.25,0);
+    add(new THREE.CylinderGeometry(1.6,2.8,12,12),ivory,0,7.6,0);
+    add(new THREE.CylinderGeometry(2.25,1.6,1.4,12),gold,0,14.2,0);
+    add(new THREE.ConeGeometry(2.4,4.5,8),green,0,17,0);
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;const leaf=add(new THREE.ConeGeometry(.65,4.2,6),i%2?gold:green,Math.cos(a)*1.45,14+Math.sin(a)*.8,Math.sin(a)*1.45,0,-a,Math.PI/2);
+      leaf.scale.set(.7,1,.7);
+    }
+    add(new THREE.BoxGeometry(16,.28,16),white,0,.16,0);
+  }
+  root.position.set(x,0,z);state.scene.add(root);
 }
 function buildingColor(kind){
   const s=String(kind||"").toLowerCase();
@@ -251,7 +360,7 @@ function loadTile(meta){
     .then(r=>{if(!r.ok)throw new Error(`Tile ${meta.file}: HTTP ${r.status}`);return r.json();})
     .then(data=>{
       const group=new THREE.Group();
-      const tile={id:data.id,tx:data.tx,tz:data.tz,group,loading:false,buildingBatches:new Map()};
+      const tile={id:data.id,tx:data.tx,tz:data.tz,group,loading:false,buildingBatches:new Map(),facadeDetails:{glass:[],frames:[],cornices:[],awnings:[]}};
       state.scene.add(group);
       for(const road of data.roads??[]){
         addRoad(tile,road);
@@ -259,11 +368,14 @@ function loadTile(meta){
       }
       for(const building of data.buildings??[])addBuilding(tile,building);
       mergeTileBuildingBatches(tile);
+      addFacadeBatches(tile);
       for(const green of data.green_areas??[])addGreenArea(tile,green);
       for(const p of data.pois??[]){
+        const px=p.point[0]+data.tx*state.index.tile_size_m;
+        const pz=p.point[1]+data.tz*state.index.tile_size_m;
         const marker=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.7,8),new THREE.MeshStandardMaterial({color:0xd8b35e,emissive:0x2a1800}));
-        marker.position.set(p.point[0]+data.tx*state.index.tile_size_m,.35,p.point[1]+data.tz*state.index.tile_size_m);
-        group.add(marker);
+        marker.position.set(px,.35,pz);group.add(marker);
+        addLandmarkStructure(p.name,px,pz);
       }
       state.worldTiles.set(meta.id,tile);
       state.loaded++;
@@ -316,33 +428,46 @@ function registerTrafficPath(tile,road){
 }
 function createTrafficVehicle(type,color){
   const group=new THREE.Group();
-  const bodyMat=new THREE.MeshStandardMaterial({color,metalness:.32,roughness:.42});
-  const darkMat=new THREE.MeshStandardMaterial({color:0x171b20,roughness:.82});
-  const glassMat=new THREE.MeshStandardMaterial({color:0x66838d,metalness:.25,roughness:.25});
-  const lampMat=new THREE.MeshStandardMaterial({color:0xffd98a,emissive:0x6b4512});
-  const tailMat=new THREE.MeshStandardMaterial({color:0xff3030,emissive:0x7a0000});
-  const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;group.add(m);return m;};
-  const wheel=(x,z,r)=>{
-    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.13,10),darkMat);
-    m.rotation.z=Math.PI/2;m.position.set(x,r,z);group.add(m);
+  const bodyMat=new THREE.MeshStandardMaterial({color,metalness:.22,roughness:.38});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x101418,roughness:.9});
+  const glassMat=new THREE.MeshStandardMaterial({color:0x527b89,metalness:.2,roughness:.2});
+  const chrome=new THREE.MeshStandardMaterial({color:0xadb9bb,metalness:.72,roughness:.24});
+  const lampMat=new THREE.MeshStandardMaterial({color:0xffe5a0,emissive:0x805b22});
+  const tailMat=new THREE.MeshStandardMaterial({color:0xf13c32,emissive:0x6a0804});
+  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{
+    const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);m.castShadow=true;group.add(m);return m;
   };
   if(type==="motor"){
-    const tire=new THREE.Mesh(new THREE.TorusGeometry(.28,.08,8,16),darkMat);
-    tire.rotation.y=Math.PI/2;tire.position.set(0,.3,-.78);group.add(tire);
-    const rear=tire.clone();rear.position.z=.78;group.add(rear);
-    box(.28,.3,.75,bodyMat,0,.72,0);
-    box(.24,.36,.3,darkMat,0,.96,-.18);
-    box(.48,.045,.06,darkMat,0,1.08,-.25);
-    box(.13,.08,.06,lampMat,0,.88,-.42);
+    for(const z of [-.82,.82]){
+      add(new THREE.TorusGeometry(.29,.09,10,20),darkMat,0,.32,z,0,Math.PI/2);
+      add(new THREE.CylinderGeometry(.17,.17,.12,16),chrome,0,.32,z,0,0,Math.PI/2);
+    }
+    add(new THREE.SphereGeometry(1,18,12),bodyMat,0,.72,0).scale.set(.24,.25,.78);
+    add(new THREE.SphereGeometry(1,16,10),darkMat,0,.92,-.2).scale.set(.2,.29,.25);
+    add(new THREE.CylinderGeometry(.035,.045,.42,10),chrome,-.18,.85,-.62,0,0,-.14);
+    add(new THREE.CylinderGeometry(.035,.045,.42,10),chrome,.18,.85,-.62,0,0,.14);
+    add(new THREE.BoxGeometry(.62,.045,.06),chrome,0,1.23,-.66);
+    add(new THREE.SphereGeometry(.12,12,8),lampMat,0,.94,-.69);
+    add(new THREE.SphereGeometry(1,16,12),new THREE.MeshStandardMaterial({color:0x263b54,roughness:.78}),0,1.36,.02).scale.set(.27,.43,.25);
+    for(const side of [-1,1]){
+      add(new THREE.CylinderGeometry(.055,.075,.62,8),darkMat,side*.22,1.3,-.32,Math.PI/2,0,side*.12);
+      add(new THREE.CylinderGeometry(.075,.09,.62,8),darkMat,side*.16,.46,.02,0,0,side*.08);
+    }
+    add(new THREE.SphereGeometry(.2,16,12),darkMat,0,1.88,-.08).scale.set(1,1.05,1.05);
+    add(new THREE.SphereGeometry(.13,12,10),glassMat,0,1.86,-.235).scale.set(1,.55,.3);
   }else{
-    box(1.72,.52,3.45,bodyMat,0,.62,0);
-    box(1.48,.68,1.65,glassMat,0,1.18,-.15);
-    box(1.45,.12,.6,bodyMat,0,1.52,-.18);
-    for(const x of [-.78,.78])for(const z of [-1.08,1.08])wheel(x,z,.34);
-    box(.24,.14,.05,lampMat,-.55,.78,-1.74);
-    box(.24,.14,.05,lampMat,.55,.78,-1.74);
-    box(.24,.12,.05,tailMat,-.55,.77,1.74);
-    box(.24,.12,.05,tailMat,.55,.77,1.74);
+    add(new THREE.SphereGeometry(1,24,14),bodyMat,0,.62,0).scale.set(.98,.36,1.8);
+    add(new THREE.SphereGeometry(1,20,14),glassMat,0,1.1,-.12).scale.set(.69,.48,.9);
+    add(new THREE.BoxGeometry(1.35,.055,.09),chrome,0,.92,-.92);
+    add(new THREE.BoxGeometry(1.5,.045,.09),chrome,0,.9,.92);
+    for(const x of [-.86,.86])for(const z of [-1.08,1.08]){
+      add(new THREE.CylinderGeometry(.34,.34,.16,16),darkMat,x,.36,z,0,0,Math.PI/2);
+      add(new THREE.CylinderGeometry(.17,.17,.18,16),chrome,x,.36,z,0,0,Math.PI/2);
+    }
+    for(const x of [-.56,.56]){
+      add(new THREE.BoxGeometry(.22,.14,.06),lampMat,x,.73,-1.76);
+      add(new THREE.BoxGeometry(.22,.12,.06),tailMat,x,.73,1.76);
+    }
   }
   return group;
 }
