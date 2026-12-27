@@ -3,7 +3,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const $ = (id) => document.getElementById(id);
 const state = {
   index:null, scene:null, camera:null, renderer:null, bike:null,
-  worldTiles:new Map(), requested:new Set(), roadIds:new Set(),
+  worldTiles:new Map(), requested:new Set(), roadIds:new Set(), roadRoot:null,
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
   lastTime:0,loaded:0
@@ -28,6 +28,8 @@ function makeRenderer(){
   state.renderer.toneMappingExposure=1.1;
   $("viewport").appendChild(state.renderer.domElement);
   state.scene=new THREE.Scene();
+  state.roadRoot=new THREE.Group();
+  state.scene.add(state.roadRoot);
   state.scene.background=new THREE.Color(colors.sky);
   state.scene.fog=new THREE.FogExp2(0x9fb9c2,0.00028);
   state.camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,2500);
@@ -104,7 +106,7 @@ function addRoad(tile,road){
   if(!indices.length)return;
   const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();
   const mat=new THREE.MeshStandardMaterial({color:colors.road,roughness:.95,side:THREE.DoubleSide});
-  const mesh=new THREE.Mesh(g,mat);mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);mesh.receiveShadow=true;state.scene.add(mesh);tile.group.add(mesh);
+  const mesh=new THREE.Mesh(g,mat);mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);mesh.receiveShadow=true;state.roadRoot.add(mesh);
 }
 function addBuilding(tile,b){
   const ring=b.rings?.[0];if(!ring||ring.length<4)return;
@@ -119,15 +121,7 @@ function addBuilding(tile,b){
   const mesh=new THREE.Mesh(geometry,buildingMat);
   mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
   mesh.castShadow=false;mesh.receiveShadow=true;tile.group.add(mesh);
-  // Restrained window bands create depth while keeping the first build lightweight.
-  if(height>8 && Math.random()<.16){
-    const bounds=new THREE.Box3().setFromObject(mesh),size=new THREE.Vector3();bounds.getSize(size);
-    if(size.x>4){
-      const windowBand=new THREE.Mesh(new THREE.BoxGeometry(size.x*.72,.12,.07),new THREE.MeshStandardMaterial({color:0x607c86,roughness:.4,metalness:.15}));
-      windowBand.position.set(mesh.position.x+mesh.position.x*0,Math.min(height-.7,3),mesh.position.z);
-      tile.group.add(windowBand);
-    }
-  }
+
 }
 function buildingColor(kind){
   const s=String(kind||"").toLowerCase();
@@ -177,11 +171,9 @@ function updateStreaming(){
       state.worldTiles.delete(id);
     }
   }
-  // Rebuild dedup set after tile unload; roads belonging to loaded tiles remain.
-  state.roadIds.clear();
-  for(const tile of state.worldTiles.values())if(!tile.loading){
-    // Road meshes were already created; IDs are only needed to prevent new duplicate creation.
-  }
+  // Road meshes are kept in a persistent road layer after their first nearby tile loads.
+  // This prevents a long road from disappearing when its original tile is unloaded.
+
 }
 function disposeGroup(group){
   group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});
