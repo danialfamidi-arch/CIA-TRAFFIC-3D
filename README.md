@@ -6,6 +6,16 @@ A landscape, third-person motorcycle city simulator for Android, beginning with 
 
 The first map is planned around the whole Kecamatan Sidoarjo administrative district, not the entire Kabupaten Sidoarjo. The map pipeline starts with a provisional OpenStreetMap boundary relation and must be cross-checked against the current Sidoarjo Geoportal before production use.
 
+## Playable prototype features now in the source
+
+- Third-person motorcycle with landscape touch controls.
+- Streamed Sidoarjo road and building tiles.
+- Simplified moving traffic NPCs on mapped local roads.
+- Three landmark career objectives: Masjid Agung, Kantor Pos and Lippo Plaza, where OSM POIs are present.
+- OSM attribution displayed in the HUD.
+
+The traffic behavior is a gameplay simulation, not a certified traffic model. The first map extraction and its OSM boundary still require official Geoportal comparison.
+
 ## Current repository contents
 
 - `docs/MAP_DATA_PLAN.md` — geographic layers, fidelity rules, validation and production phases.
