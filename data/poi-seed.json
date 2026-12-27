@@ -1,0 +1,55 @@
+{
+  "project": "CIA TRAFFIC 3D",
+  "dataset": "central-sidoarjo-poi-seed",
+  "version": 1,
+  "coverage": "Central urban Sidoarjo; final clip must follow verified BWP Sidoarjo boundary",
+  "crs": "EPSG:4326",
+  "features": [
+    {
+      "id": "alun-alun-sidoarjo",
+      "name": "Alun-Alun Sidoarjo",
+      "category": "park",
+      "address_reference": "Jl. Cokronegoro, Magersari, Sidoarjo",
+      "geometry": null,
+      "verification_status": "needs_coordinate_verification",
+      "geometry_source": "OSM or official Sidoarjo Geoportal"
+    },
+    {
+      "id": "monumen-jayandaru",
+      "name": "Monumen Jayandaru",
+      "category": "monument",
+      "address_reference": "Jl. Jenggolo, Sidokumpul, Sidoarjo",
+      "geometry": null,
+      "verification_status": "needs_coordinate_verification",
+      "geometry_source": "OSM or official Sidoarjo Geoportal"
+    },
+    {
+      "id": "masjid-agung-sidoarjo",
+      "name": "Masjid Agung Sidoarjo",
+      "category": "place_of_worship",
+      "address_reference": "Jl. Sultan Agung, Magersari, Sidoarjo",
+      "geometry": null,
+      "verification_status": "needs_coordinate_verification",
+      "geometry_source": "OSM or official Sidoarjo Geoportal"
+    },
+    {
+      "id": "stasiun-sidoarjo",
+      "name": "Stasiun Sidoarjo",
+      "category": "transport",
+      "address_reference": "Pusat kota Sidoarjo",
+      "geometry": null,
+      "verification_status": "needs_coordinate_verification",
+      "geometry_source": "OSM or official Sidoarjo Geoportal"
+    },
+    {
+      "id": "kampung-batik-jetis",
+      "name": "Kampung Batik Jetis",
+      "category": "cultural_area",
+      "address_reference": "Jetis, Lemahputro, Sidoarjo",
+      "geometry": null,
+      "verification_status": "needs_coordinate_verification",
+      "geometry_source": "OSM or official Sidoarjo Geoportal"
+    }
+  ],
+  "note": "Coordinates are intentionally null until verified from a traceable geospatial source. Do not invent coordinates."
+}
