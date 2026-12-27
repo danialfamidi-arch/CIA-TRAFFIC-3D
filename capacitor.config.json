@@ -1,0 +1,9 @@
+{
+  "appId": "id.cia.traffic3d",
+  "appName": "CIA TRAFFIC 3D",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "backgroundColor": "#101820"
+  }
+}
