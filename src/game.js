@@ -9,7 +9,7 @@ const state = {
   mode:"career",
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
-  lastTime:0,loaded:0,coins:0
+  lastTime:0,loaded:0,coins:0,weavePasses:0,weavePenaltyAt:0
 };
 const colors = {
   sky:0xa8cfdd,ground:0x67835e,road:0x30363a,
@@ -506,21 +506,22 @@ function nearestPathPosition(path){
   return best;
 }
 function spawnTrafficNearby(){
-  if(state.trafficVehicles.length>=14)return;
+  const trafficLimit=state.mode==="weave"?26:14;
+  if(state.trafficVehicles.length>=trafficLimit)return;
   for(const path of state.trafficPaths){
-    if(state.trafficVehicles.length>=14)break;
+    if(state.trafficVehicles.length>=trafficLimit)break;
     if(state.trafficSpawned.has(path.id))continue;
     const near=nearestPathPosition(path);
-    if(near.distance>210)continue;
+    if(near.distance>(state.mode==="weave"?360:210))continue;
     const dir=Math.random()<.5?1:-1;
-    const type=Math.random()<.24?"motor":"car";
+    const type=Math.random()<(state.mode==="weave"?.34:.24)?"motor":"car";
     const colors=[0xe5e5df,0x315c79,0x9a3e34,0x343a42,0xc2a45f,0x42634d];
     const group=createTrafficVehicle(type,colors[Math.floor(Math.random()*colors.length)]);
     state.trafficRoot.add(group);
     state.trafficVehicles.push({
       group,path,progress:near.progress,dir,
-      speed:type==="motor"?18+Math.random()*12:16+Math.random()*18,
-      laneOffset:1.2+Math.random()*.45,type
+      speed:type==="motor"?22+Math.random()*12:20+Math.random()*17,
+      laneOffset:1.2+Math.random()*.45,type,wasAhead:false,passed:false
     });
     state.trafficSpawned.add(path.id);
   }
@@ -573,6 +574,44 @@ function updateTraffic(dt){
     }
   }
 }
+function updateWeaveScoring(){
+  if(state.mode!=="weave")return;
+  const fx=Math.sin(state.yaw),fz=-Math.cos(state.yaw);
+  for(const vehicle of state.trafficVehicles){
+    if(vehicle.passed)continue;
+    const dx=vehicle.group.position.x-state.x;
+    const dz=vehicle.group.position.z-state.z;
+    const ahead=dx*fx+dz*fz;
+    const side=Math.abs(dx*fz-dz*fx);
+    const sameFlow=Math.cos(vehicle.group.rotation.y-state.bike.rotation.y)>.65;
+    if(!sameFlow)continue;
+    if(ahead>5 && side<7)vehicle.wasAhead=true;
+    if(vehicle.wasAhead && ahead<-5){
+      vehicle.passed=true;
+      if(side>=2.6){
+        state.weavePasses++;
+        state.coins+=25;
+        $("message").textContent="Jalur aman dilewati +25";
+      }else{
+        state.coins=Math.max(0,state.coins-15);
+        $("message").textContent="Terlalu dekat — jaga ruang aman";
+      }
+    }
+  }
+  if(performance.now()>state.weavePenaltyAt){
+    const close=state.trafficVehicles.some(vehicle=>{
+      const dx=vehicle.group.position.x-state.x,dz=vehicle.group.position.z-state.z;
+      return Math.hypot(dx,dz)<1.65;
+    });
+    if(close){
+      state.speed=Math.min(state.speed,12);
+      state.coins=Math.max(0,state.coins-20);
+      state.weavePenaltyAt=performance.now()+1700;
+      $("message").textContent="Kontak kendaraan — skor dikurangi";
+    }
+  }
+  $("coins").textContent=state.coins;
+}
 function prepareMissions(){
   const find=(pattern)=>state.landmarks.find(p=>pattern.test(p.name));
   const specs=[
@@ -613,6 +652,13 @@ function setMissionBackdrop(url=""){
   panel.style.backgroundPosition="center";
 }
 function updateMissionPanel(force=false){
+  if(state.mode==="weave"){
+    setMissionBackdrop("");
+    $("mission-title").textContent="TRAFFIC FLOW";
+    $("mission-objective").textContent=`Lewati kendaraan dengan jarak aman. Aman: ${state.weavePasses} · Jaga jarak dan hindari kontak.`;
+    $("mission-progress").style.width=`${Math.min(100,state.distance/3000*100)}%`;
+    return;
+  }
   if(state.mode==="free"){
     setMissionBackdrop("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg");
     $("mission-title").textContent="FREE RIDE";
@@ -651,6 +697,10 @@ function updateMissionPanel(force=false){
   $("mission-progress").style.width=`${Math.max(4,100*state.missionIndex/state.missions.length)}%`;
 }
 function updateMissions(dt){
+  if(state.mode==="weave"){
+    state.missionUiTimer-=dt;
+    if(state.missionUiTimer<=0){updateMissionPanel();state.missionUiTimer=.45;}
+  }
   if(state.mode==="endless"){
     state.missionUiTimer-=dt;
     if(state.missionUiTimer<=0){updateMissionPanel();state.missionUiTimer=.6;}
@@ -711,12 +761,15 @@ function updateBike(dt){
   $("speed").textContent=Math.round(state.speed);
   $("distance").textContent=Math.round(state.distance);
   $("coins").textContent=state.coins;
+  updateWeaveScoring();
 }
 function updateCamera(dt){
   const forward=new THREE.Vector3(Math.sin(state.yaw),0,-Math.cos(state.yaw));
-  const desired=state.bike.position.clone().addScaledVector(forward,-8.5).add(new THREE.Vector3(0,4.8,0));
-  state.camera.position.lerp(desired,1-Math.exp(-4*dt));
-  const look=state.bike.position.clone().addScaledVector(forward,4).add(new THREE.Vector3(0,1.3,0));
+  const chaseDistance=state.mode==="weave"?5.8:8.5;
+  const cameraHeight=state.mode==="weave"?3.25:4.8;
+  const desired=state.bike.position.clone().addScaledVector(forward,-chaseDistance).add(new THREE.Vector3(0,cameraHeight,0));
+  state.camera.position.lerp(desired,1-Math.exp(-(state.mode==="weave"?6:4)*dt));
+  const look=state.bike.position.clone().addScaledVector(forward,state.mode==="weave"?7:4).add(new THREE.Vector3(0,1.25,0));
   state.camera.lookAt(look);
 }
 function animate(time){
@@ -746,7 +799,12 @@ function startMode(mode){
   state.paused=false;
   $("main-menu").classList.add("hidden");
   $("pause-screen").classList.add("hidden");
-  if(mode==="career"){
+  if(mode==="weave"){
+    state.coins=0;state.weavePasses=0;state.weavePenaltyAt=0;
+    state.missions=[];state.missionIndex=0;setMissionTarget();
+    $("mission-title").textContent="TRAFFIC FLOW";
+    $("message").textContent="Cari jalur yang aman di arus kendaraan";
+  }else if(mode==="career"){
     prepareMissions();
   }else if(mode==="delivery"){
     const destination=state.landmarks.find(p=>/^Lippo Plaza Sidoarjo$/i.test(p.name));
@@ -782,6 +840,7 @@ function bindControls(){
   $("mode-free").addEventListener("click",()=>startMode("free"));
   $("mode-endless").addEventListener("click",()=>startMode("endless"));
   $("mode-delivery").addEventListener("click",()=>startMode("delivery"));
+  $("mode-weave").addEventListener("click",()=>startMode("weave"));
   addEventListener("keydown",e=>{
     if(e.key==="ArrowLeft"||e.key==="a")state.left=true;
     if(e.key==="ArrowRight"||e.key==="d")state.right=true;
