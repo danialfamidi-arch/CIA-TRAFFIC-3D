@@ -1,9 +1,10 @@
-const CACHE_NAME = "cia-traffic-3d-v1";
+const CACHE_NAME = "cia-traffic-3d-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./src/style.css",
   "./src/game.js",
+  "./vendor/three.module.js",
   "./manifest.webmanifest",
   "./public/data/city-index.json",
   "./public/icon.svg"
