@@ -1,0 +1,39 @@
+name: Validate CIA TRAFFIC 3D
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "src/**"
+      - "scripts/build-city-tiles.mjs"
+      - ".github/workflows/validate-game.yml"
+  pull_request:
+    paths:
+      - "index.html"
+      - "src/**"
+      - "scripts/build-city-tiles.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check game JavaScript syntax
+        run: |
+          node --check src/game.js
+          node --check scripts/build-city-tiles.mjs
+      - name: Verify required game and map files
+        run: |
+          test -s index.html
+          test -s src/style.css
+          test -s src/game.js
+          test -s public/data/city-index.json
+          test -s data/generated/manifest.json
+          echo "CIA TRAFFIC 3D source and map files are present."
