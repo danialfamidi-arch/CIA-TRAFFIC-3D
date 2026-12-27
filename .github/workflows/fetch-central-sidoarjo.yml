@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: npm
 
       - name: Install dependencies
         run: npm install
@@ -51,8 +50,8 @@ jobs:
           set -euo pipefail
           size_bytes=$(wc -c < data/generated/central-sidoarjo.geojson)
           if [ "$size_bytes" -gt 50000000 ]; then
-            echo "GeoJSON exceeds 50 MB. Artifact was uploaded, but it will not be committed to Git."
-            exit 1
+            echo "GeoJSON exceeds 50 MB. Artifact was uploaded; Git commit skipped."
+            exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
