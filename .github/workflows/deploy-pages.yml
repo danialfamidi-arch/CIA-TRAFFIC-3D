@@ -1,15 +1,6 @@
 name: Deploy CIA TRAFFIC 3D Preview
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "src/**"
-      - "public/**"
-      - "manifest.webmanifest"
-      - "sw.js"
-      - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
 permissions:
