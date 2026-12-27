@@ -14,3 +14,5 @@
 .mission-bar{height:3px;border-radius:9px;background:#33434c;overflow:hidden}
 .mission-bar span{display:block;width:0;height:100%;background:#9ee5c0;transition:width .25s}
 @media(orientation:portrait){.mission-panel{width:min(92vw,360px);margin-top:8px;align-self:center}#mission-objective{font-size:9px}.hud-bottom{gap:6px}}
+
+@media(orientation:portrait){.stats>div{min-width:55px;padding:5px 6px}.stats small{font-size:7px}.stats b{font-size:14px}.stats em{font-size:8px}.brand{gap:6px}.brand small{font-size:8px}}
