@@ -19,3 +19,33 @@
 
 .main-menu-card{padding:24px}.menu-brand{font-size:27px;font-weight:950;letter-spacing:.13em;color:#fff}.menu-brand span{color:#9ee5c0}.menu-subtitle{font-size:9px!important;letter-spacing:.24em;margin:4px 0 17px!important;color:#9fb2bd!important}.menu-modes{display:grid;grid-template-columns:1fr 1fr;gap:9px}.menu-modes button{min-height:76px;text-align:left;border-radius:13px;border:1px solid #ffffff28;padding:12px}.menu-modes button b{display:block;font-size:11px;letter-spacing:.1em}.menu-modes button small{display:block;color:#c3d0d5;font-size:9px;line-height:1.4;margin-top:6px}.menu-primary,.mode-primary{background:linear-gradient(135deg,#1d7956,#14543f)}.mode-secondary{background:#253541}.menu-footnote{font-size:8px!important;color:#91a5af!important;margin-top:15px!important}
 @media(max-width:520px){.main-menu-card{padding:20px}.menu-brand{font-size:23px}.menu-modes{grid-template-columns:1fr 1fr;gap:7px}.menu-modes button{min-height:72px;padding:9px}.menu-modes button b{font-size:10px}.menu-modes button small{font-size:8px}}
+
+
+/* WEB VISUAL PASS — richer photographic destination UI and clearer scene framing */
+.load-card{background:rgba(9,18,25,.84);backdrop-filter:blur(18px);border:1px solid #ffffff30}
+.main-menu-card{background:rgba(8,17,24,.78);backdrop-filter:blur(14px);box-shadow:0 22px 90px #0009}
+#main-menu.overlay{
+  background:
+    linear-gradient(105deg,rgba(5,12,18,.88),rgba(6,15,21,.47)),
+    url("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg") center 48%/cover no-repeat;
+}
+#main-menu .menu-brand{font-size:clamp(24px,4vw,38px);text-shadow:0 3px 18px #000}
+#main-menu .menu-subtitle{color:#d4e1e4!important}
+.mission-panel{
+  background-color:rgba(7,17,24,.9);
+  background-size:cover;
+  background-position:center;
+  border:1px solid #ffffff45;
+  box-shadow:0 12px 36px #0007;
+  transition:background-image .25s ease;
+}
+.brand,.stats>div,#pause,.control{
+  box-shadow:0 8px 24px #0004;
+  backdrop-filter:blur(14px);
+}
+.center-note{background:rgba(6,17,23,.72);backdrop-filter:blur(10px)}
+.attribution{padding:3px 8px;border-radius:8px;background:#08121a70}
+@media(max-width:700px){
+  #main-menu.overlay{padding:12px}
+  .main-menu-card{width:min(460px,96vw)}
+}
