@@ -1,52 +1,53 @@
-# CIA TRAFFIC 3D
+# CIA TRAFFIC 3D — Web-first city simulator
 
-A landscape, third-person motorcycle city simulator for Android, beginning with central Sidoarjo.
+CIA TRAFFIC 3D is a landscape, third-person motorcycle traffic simulator set in central Sidoarjo. The project is now **web-first**: the browser build is the review target; Android APK builds are manual and paused until the web visuals are accepted.
 
-## V1 map scope
+## Current web visual pass
 
-The first map is planned around the whole Kecamatan Sidoarjo administrative district, not the entire Kabupaten Sidoarjo. The map pipeline starts with a provisional OpenStreetMap boundary relation and must be cross-checked against the current Sidoarjo Geoportal before production use.
+- Three.js browser game with touch controls and keyboard controls.
+- OSM-based streamed roads, building footprints and named POIs.
+- Added facade windows, frames, shop awnings, roof trims and sidewalks to replace the original plain block appearance.
+- Added broad-canopy trees with layered foliage instead of cone-shaped placeholders.
+- Reworked traffic cars and motorcycle NPCs with rounded bodywork, glazing, wheel details and visible motorcycle riders.
+- Added custom 3D landmark structures for the Masjid Agung and Jayandaru / Alun-Alun area.
+- Added real reference photographs of Alun-Alun Sidoarjo and Masjid Agung Sidoarjo to the menu/objective presentation. These are visual references in the web UI, not Google Maps textures.
+- Existing modes: Career, Free Ride, Endless Traffic and Delivery Job.
 
-## Playable prototype features now in the source
+The landmark geometry is a manually modelled visual approximation, not a surveyed photogrammetry mesh. Generic building façades use generated architectural details; actual shopfront façade photographs still need separately cleared local photos. Building heights without source tags remain estimates.
 
-- Third-person motorcycle with landscape touch controls.
-- Streamed Sidoarjo road and building tiles.
-- Simplified moving traffic NPCs on mapped local roads.
-- Three landmark career objectives: Masjid Agung, Kantor Pos and Lippo Plaza, where OSM POIs are present.
-- OSM attribution displayed in the HUD.
+## Web preview build
 
-The traffic behavior is a gameplay simulation, not a certified traffic model. The first map extraction and its OSM boundary still require official Geoportal comparison.
+The GitHub Actions workflow **Build and Deploy CIA TRAFFIC 3D Web** runs on relevant source changes and can also be started manually.
 
-## Current repository contents
+It builds a static web package and uploads an artifact named **CIA-TRAFFIC-3D-WEB-PREVIEW**. This artifact is the web version and can be opened from the workflow run's Artifacts section.
 
-- `docs/MAP_DATA_PLAN.md` — geographic layers, fidelity rules, validation and production phases.
-- `data/poi-seed.json` — initial landmark register; coordinates remain blank until verified.
-- `data/overpass-core-sidoarjo.ql` — Overpass query template.
-- `scripts/fetch-central-sidoarjo.mjs` — fetch OSM features and convert them to GeoJSON.
-- `.github/workflows/fetch-central-sidoarjo.yml` — manually triggered map-data workflow.
-- `data/SOURCES.md` — source provenance and licensing rules.
+For a public GitHub Pages address, the repository owner must enable Pages once in **Settings → Pages → Build and deployment → Source: GitHub Actions**. The connected GitHub integration does not currently have permission to enable the Pages setting itself, so a public URL must not be assumed until a deployment run succeeds.
 
-## Fetch the first map-data extract
+## Android
 
-1. Open **Actions**.
-2. Select **Fetch Central Sidoarjo Map Data**.
-3. Select **Run workflow**.
-4. Leave **Commit generated data** off for the first run.
-5. Download the artifact and inspect `manifest.json`, boundary and feature counts.
+The APK workflow remains available through manual **workflow_dispatch** only. No APK rebuild is triggered for routine web visual changes. Re-enable frequent APK builds only after the browser version is reviewed and accepted.
 
-The extraction intentionally stops if it cannot resolve exactly one Kecamatan Sidoarjo administrative relation. It will not silently substitute the Kabupaten boundary or a guessed bounding box.
+## Geographic data and limitations
 
-## Accuracy and imagery
+The initial map covers a provisional OpenStreetMap boundary for Kecamatan Sidoarjo, not the entire Kabupaten Sidoarjo. The boundary still needs comparison with the current Sidoarjo Geoportal before production acceptance.
 
-The extracted base map is not yet a complete 3D reconstruction. OSM building footprints do not guarantee complete building coverage or verified building heights. Detailed shop fronts require original photographs with permission or assets with compatible licenses. Google Maps and Street View imagery must not be copied into game textures or used to reconstruct buildings without express permission.
+The map contains OpenStreetMap roads, building footprints, POIs and selected green areas. OSM footprints do not guarantee complete building coverage or verified heights. Traffic behavior is a gameplay simulation, not a certified traffic model.
 
-## Licensing
+## Imagery and asset licensing
 
-OSM-derived data is ODbL 1.0 and requires attribution. Third-party code and assets retain their own licenses. See `data/SOURCES.md`.
+Google Maps / Google Earth photorealistic 3D tiles, satellite tiles and Street View imagery must not be scraped, bulk downloaded, extracted or copied into game textures. Google Maps Platform terms restrict storing or using extracted Google content outside the service.
 
-## Browser preview / installable web app
+Current photo references:
+- **Alun-Alun Sidoarjo and Jayandaru Monument** — Government of Sidoarjo photo, published via Wikimedia Commons as public domain in Indonesia: https://commons.wikimedia.org/wiki/File:Alun-alun_Sidoarjo.jpg
+- **Masjid Agung Sidoarjo** — photograph by Vebra, licensed CC BY 3.0: https://commons.wikimedia.org/wiki/File:Masjid_Agung_Sidoarjo_-_panoramio.jpg. Attribution: Vebra. License: https://creativecommons.org/licenses/by/3.0/
 
-The repository includes a landscape PWA manifest, SVG icon and service worker for on-demand caching of the map tiles. A GitHub Pages deployment workflow is available as a manual workflow. Before using it, enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository settings. The connected GitHub integration cannot create the Pages site itself (GitHub returns a permission error), so the web preview is not published yet.
+Photo use is limited to the web UI photo panels at present. Do not interpret these as permission to extract Google imagery or to redistribute any other unlicensed building photo. Keep an asset inventory with author, source URL, license and attribution when new assets are added.
 
-## Android APK build
+## OSM and licensing
 
-The repository includes a GitHub Actions workflow named **Build CIA TRAFFIC 3D Android APK**. It bundles Three.js locally, prepares the Capacitor Android project, locks the app to landscape, and builds a **debug APK**. After a successful workflow, download the artifact named `CIA-TRAFFIC-3D-Android-APK` from that workflow run. A debug APK is for testing; it is not a signed production release for Google Play.
+OpenStreetMap data is licensed under ODbL 1.0. Preserve attribution in-game and the applicable ODbL notices for OSM-derived databases.
+
+- Map data © OpenStreetMap contributors — ODbL 1.0.
+- Geographic source and provenance notes: `data/SOURCES.md`.
+- Map-generation plan: `docs/MAP_DATA_PLAN.md`.
+
