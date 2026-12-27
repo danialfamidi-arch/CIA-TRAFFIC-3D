@@ -46,3 +46,37 @@ Each generated package must include:
 - license and attribution;
 - feature counts by layer;
 - validation warnings and any known omissions.
+
+
+## Licensed photo references used in the web UI
+
+1. **Alun-Alun Sidoarjo and Jayandaru Monument**
+   - File: https://commons.wikimedia.org/wiki/File:Alun-alun_Sidoarjo.jpg
+   - Publisher/author: Government of Sidoarjo.
+   - Commons licensing page identifies the government-published photograph as public domain in Indonesia under Article 43 of Law 28/2014.
+   - Original: https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg
+   - Current use: web menu background and Free Ride / Endless Traffic objective backdrop.
+2. **Masjid Agung Sidoarjo**
+   - File: https://commons.wikimedia.org/wiki/File:Masjid_Agung_Sidoarjo_-_panoramio.jpg
+   - Photographer: Vebra.
+   - License: Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+   - License: https://creativecommons.org/licenses/by/3.0/
+   - Original: https://upload.wikimedia.org/wikipedia/commons/6/6d/Masjid_Agung_Sidoarjo_-_panoramio.jpg
+   - Required attribution: "Masjid Agung Sidoarjo photo by Vebra, CC BY 3.0."
+   - Current use: Career mission objective backdrop only.
+
+These photographs are used as web UI reference panels. They are not used to extract map geometry or to create building textures. The landmark meshes are independent hand-built approximations.
+
+## Google Maps / Google Earth restrictions
+
+Google Maps Platform policies prohibit exporting, extracting, scraping, bulk downloading, pre-fetching or storing Google Maps content outside the Google Maps services, and prohibit building derived 3D/terrain models from imagery content. See:
+- https://developers.google.com/maps/faq
+- https://developers.google.com/maps/documentation/tile/policies
+
+Therefore Google Maps 3D, satellite and Street View content is not included as a locally stored game asset. A future licensed provider integration would need a separate review of its terms, display rules, billing and allowed gameplay use.
+
+## Candidate permissive asset library
+
+- Poly Haven: https://polyhaven.com/license
+- Asset license: CC0 for its published HDRIs, textures and 3D models.
+- Use individual assets only after checking format, size, quality and the current asset page; add each downloaded asset to a manifest with its original source URL and license.
