@@ -411,6 +411,13 @@ function updateTraffic(dt){
   for(let i=state.trafficVehicles.length-1;i>=0;i--){
     const vehicle=state.trafficVehicles[i];
     vehicle.progress+=vehicle.dir*(vehicle.speed/3.6)*dt;
+    if(vehicle.progress>vehicle.path.total){
+      vehicle.progress=Math.max(0,vehicle.path.total-(vehicle.progress-vehicle.path.total));
+      vehicle.dir=-1;
+    }else if(vehicle.progress<0){
+      vehicle.progress=-vehicle.progress;
+      vehicle.dir=1;
+    }
     const point=sampleTrafficPath(vehicle.path,vehicle.progress,vehicle.dir,vehicle.laneOffset);
     vehicle.group.position.set(point.x,.04,point.z);
     vehicle.group.rotation.y=-point.yaw;
@@ -511,12 +518,29 @@ function updateMissions(dt){
   }
 }
 
+function applySafeFollowing(dt){
+  const fx=Math.sin(state.yaw),fz=-Math.cos(state.yaw);
+  let nearest=Infinity;
+  for(const vehicle of state.trafficVehicles){
+    const dx=vehicle.group.position.x-state.x,dz=vehicle.group.position.z-state.z;
+    const forward=dx*fx+dz*fz;
+    if(forward<=0||forward>13)continue;
+    const side=Math.abs(dx*fz-dz*fx);
+    if(side>2.6)continue;
+    nearest=Math.min(nearest,forward);
+  }
+  if(nearest<8){
+    state.speed=Math.max(0,state.speed-(8-nearest)*3.2*dt);
+    $("message").textContent="Jaga jarak aman";
+  }
+}
 function updateBike(dt){
   const throttle=state.throttle?1:0,brake=state.brake?1:0;
   const accel=throttle?12:0;
   state.speed+=accel*dt;
   state.speed-= (brake?26:4.5)*dt;
   state.speed=THREE.MathUtils.clamp(state.speed,0,60);
+  applySafeFollowing(dt);
   const steer=(state.left?1:0)-(state.right?1:0);
   const speedFactor=.25+state.speed/80;
   state.yaw+=steer*1.8*speedFactor*dt;
