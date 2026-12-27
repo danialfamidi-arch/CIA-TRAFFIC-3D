@@ -755,7 +755,9 @@ function updateBike(dt){
   applySafeFollowing(dt);
   const steer=(state.left?1:0)-(state.right?1:0);
   const speedFactor=.25+state.speed/80;
-  state.yaw+=steer*1.8*speedFactor*dt;
+  state.yaw+=steer*(state.mode === "weave" ? 2.05 : 1.8)*speedFactor*dt;
+  const leanTarget=-steer*(state.mode === "weave" ? 0.22 : 0.14);
+  state.bike.rotation.z=THREE.MathUtils.damp(state.bike.rotation.z,leanTarget,8,dt);
   const forward=state.speed/3.6;
   state.x+=Math.sin(state.yaw)*forward*dt;
   state.z-=Math.cos(state.yaw)*forward*dt;
