@@ -18,6 +18,7 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
   issues: write
 
@@ -35,18 +36,34 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Node.js
+        if: github.event_name != 'issues'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
 
       - name: Install dependencies
+        if: github.event_name != 'issues'
         run: npm install
 
       - name: Check JavaScript syntax
+        if: github.event_name != 'issues'
         run: node --check scripts/fetch-central-sidoarjo.mjs
 
       - name: Fetch OSM boundary, roads, buildings and POIs
+        if: github.event_name != 'issues'
         run: npm run map:fetch
+
+      # The issue event is a private automation trigger used to place a previously
+      # successful and inspected artifact into the repository without another
+      # Overpass request. The artifact run ID is recorded in data/README.md.
+      - name: Reuse the successful central Sidoarjo extraction
+        if: github.event_name == 'issues'
+        uses: actions/download-artifact@v4
+        with:
+          name: cia-traffic-3d-central-sidoarjo-map-data
+          run-id: 52142285061
+          github-token: ${{ github.token }}
+          path: data/generated
 
       - name: Show generated data summary
         run: |
@@ -54,6 +71,7 @@ jobs:
           du -h data/generated/*
 
       - name: Upload map data artifact
+        if: github.event_name != 'issues'
         uses: actions/upload-artifact@v4
         with:
           name: cia-traffic-3d-central-sidoarjo-map-data
@@ -61,13 +79,16 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Commit generated data (optional)
-        if: inputs.commit_to_repository
+      - name: Commit generated data
+        if: inputs.commit_to_repository || github.event_name == 'issues'
         run: |
           set -euo pipefail
+          test -s data/generated/central-sidoarjo.geojson
+          test -s data/generated/central-sidoarjo-boundary.geojson
+          test -s data/generated/manifest.json
           size_bytes=$(wc -c < data/generated/central-sidoarjo.geojson)
           if [ "$size_bytes" -gt 50000000 ]; then
-            echo "GeoJSON exceeds 50 MB. Artifact was uploaded; Git commit skipped."
+            echo "GeoJSON exceeds 50 MB. Artifact retained; Git commit skipped."
             exit 0
           fi
           git config user.name "github-actions[bot]"
