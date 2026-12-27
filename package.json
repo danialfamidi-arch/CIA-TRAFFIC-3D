@@ -4,12 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "map:fetch": "node scripts/fetch-central-sidoarjo.mjs"
+    "map:fetch": "node scripts/fetch-central-sidoarjo.mjs",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "validate:data": "node scripts/validate-game-data.mjs"
   },
   "dependencies": {
-    "osmtogeojson": "3.0.0-beta.5"
+    "osmtogeojson": "3.0.0-beta.5",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "three": "0.160.0"
   },
   "overrides": {
     "@xmldom/xmldom": "0.8.15"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
   }
 }
