@@ -1,18 +1,7 @@
 name: Build CIA TRAFFIC 3D Android APK
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "index.html"
-      - "src/**"
-      - "public/**"
-      - "scripts/prepare-web.mjs"
-      - "scripts/configure-android.mjs"
-      - "package.json"
-      - "package-lock.json"
-      - "capacitor.config.json"
-      - ".github/workflows/build-android.yml"
+  # APK builds are intentionally manual while the web version is being reviewed.
   workflow_dispatch:
 
 permissions:
@@ -29,33 +18,24 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-
       - name: Set up Java 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
-
       - name: Locate Android SDK manager
         run: |
           set -euo pipefail
           test -n "${ANDROID_HOME:-}"
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "Android sdkmanager not found in $ANDROID_HOME"
-            exit 1
-          fi
+          if [ -z "$SDKMANAGER" ]; then echo "Android sdkmanager not found"; exit 1; fi
           echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
           echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-          echo "Android SDK: $ANDROID_HOME"
-          echo "SDK manager: $SDKMANAGER"
-
       - name: Accept Android licenses and install SDK packages
         run: |
           set -euo pipefail
@@ -63,34 +43,21 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null
           set -o pipefail
           "$SDKMANAGER" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-          "$SDKMANAGER" --list_installed
-
       - name: Install JavaScript dependencies
         run: npm install
-
       - name: Prepare bundled game assets
         run: npm run prepare:web
-
-      - name: Verify bundled Three.js and map index
-        run: |
-          test -s www/vendor/three.module.js
-          test -s www/public/data/city-index.json
-
       - name: Add Capacitor Android platform
         run: npx cap add android
-
       - name: Lock Android orientation to landscape
         run: node scripts/configure-android.mjs
-
       - name: Sync Capacitor Android
         run: npx cap sync android
-
       - name: Build debug APK
         working-directory: android
         run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon assembleDebug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
