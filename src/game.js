@@ -586,32 +586,47 @@ function setMissionTarget(){
   }
   updateMissionPanel(true);
 }
+function setMissionBackdrop(url=""){
+  const panel=$("mission-panel");
+  panel.style.backgroundImage=url
+    ? `linear-gradient(90deg,rgba(8,18,25,.92),rgba(8,18,25,.55)),url("${url}")`
+    : "linear-gradient(120deg,rgba(10,20,27,.94),rgba(14,28,34,.88))";
+  panel.style.backgroundSize="cover";
+  panel.style.backgroundPosition="center";
+}
 function updateMissionPanel(force=false){
   if(state.mode==="free"){
+    setMissionBackdrop("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg");
     $("mission-title").textContent="FREE RIDE";
     $("mission-objective").textContent="Jelajahi jalan dan landmark pusat kota Sidoarjo.";
     $("mission-progress").style.width="0%";
     return;
   }
   if(state.mode==="endless"){
+    setMissionBackdrop("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg");
     $("mission-title").textContent="ENDLESS TRAFFIC";
     $("mission-objective").textContent=`Jarak perjalanan ${Math.round(state.distance)} m · berkendara tertib dan hindari kendaraan.`;
     $("mission-progress").style.width=`${Math.min(100,state.distance/2500*100)}%`;
     return;
   }
   if(!state.missions.length){
+    setMissionBackdrop("");
     $("mission-title").textContent="Eksplorasi kota";
     $("mission-objective").textContent="Data POI misi belum tersedia.";
     $("mission-progress").style.width="0%";
     return;
   }
   if(state.missionIndex>=state.missions.length){
+    setMissionBackdrop("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg");
     $("mission-title").textContent="Semua misi selesai";
     $("mission-objective").textContent="Kamu telah mengunjungi semua tujuan awal.";
     $("mission-progress").style.width="100%";
     return;
   }
   const mission=state.missions[state.missionIndex];
+  setMissionBackdrop(/masjid agung/i.test(mission.target?.name||"")
+    ? "https://upload.wikimedia.org/wikipedia/commons/6/6d/Masjid_Agung_Sidoarjo_-_panoramio.jpg"
+    : "");
   const distance=state.missionTarget?Math.round(Math.hypot(state.missionTarget.x-state.x,state.missionTarget.z-state.z)):0;
   $("mission-title").textContent=`MISI ${state.missionIndex+1}/${state.missions.length} · ${mission.title}`;
   $("mission-objective").textContent=`${mission.description} Jarak ${distance} m`;
