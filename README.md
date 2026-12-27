@@ -46,3 +46,7 @@ OSM-derived data is ODbL 1.0 and requires attribution. Third-party code and asse
 ## Browser preview / installable web app
 
 The repository includes a landscape PWA manifest, SVG icon and service worker for on-demand caching of the map tiles. A GitHub Pages deployment workflow is available as a manual workflow. Before using it, enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository settings. The connected GitHub integration cannot create the Pages site itself (GitHub returns a permission error), so the web preview is not published yet.
+
+## Android APK build
+
+The repository includes a GitHub Actions workflow named **Build CIA TRAFFIC 3D Android APK**. It bundles Three.js locally, prepares the Capacitor Android project, locks the app to landscape, and builds a **debug APK**. After a successful workflow, download the artifact named `CIA-TRAFFIC-3D-Android-APK` from that workflow run. A debug APK is for testing; it is not a signed production release for Google Play.
