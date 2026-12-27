@@ -5,11 +5,13 @@ import osmtogeojson from "osmtogeojson";
 const endpoints = [
   process.env.OVERPASS_URL,
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter"
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.nchc.org.tw/api/interpreter"
 ].filter(Boolean);
 
 const outDir = "data/generated";
-const userAgent = "CIA-TRAFFIC-3D/0.1 (Sidoarjo map data extraction; contact via repository issues)";
+const userAgent = "CIA-TRAFFIC-3D/0.1 (+https://github.com/danialfamidi-arch/CIA-TRAFFIC-3D)";
+const districtNamePattern = /^(Sidoarjo|Kecamatan Sidoarjo)$/i;
 
 async function requestOverpass(query, label) {
   const errors = [];
@@ -41,18 +43,20 @@ async function requestOverpass(query, label) {
   throw new Error(`All Overpass endpoints failed for ${label}:\n${errors.join("\n")}`);
 }
 
+// Indonesia: admin_level=6 denotes a kecamatan; admin_level=7 denotes a desa/kelurahan.
+// Search exact district names globally and stop if the result is missing or ambiguous.
 const discoverQuery = `[out:json][timeout:90];
 relation["boundary"="administrative"]
-        ["admin_level"="7"]
-        ["name"~"^(Sidoarjo|Kecamatan Sidoarjo)$"];
+        ["admin_level"="6"]
+        ["name"~"^(Sidoarjo|Kecamatan Sidoarjo)$",i];
 out tags center;`;
 
-const discover = await requestOverpass(discoverQuery, "resolve district boundary");
+const discover = await requestOverpass(discoverQuery, "resolve Kecamatan Sidoarjo boundary");
 const candidates = discover.elements.filter((item) =>
   item.type === "relation" &&
   item.tags?.boundary === "administrative" &&
-  item.tags?.admin_level === "7" &&
-  /^(Sidoarjo|Kecamatan Sidoarjo)$/i.test(item.tags?.name ?? "")
+  item.tags?.admin_level === "6" &&
+  districtNamePattern.test(item.tags?.name ?? "")
 );
 
 if (candidates.length !== 1) {
@@ -61,17 +65,20 @@ if (candidates.length !== 1) {
     type: item.type,
     name: item.tags?.name,
     admin_level: item.tags?.admin_level,
-    boundary: item.tags?.boundary
+    boundary: item.tags?.boundary,
+    center: item.center
   }));
   throw new Error(
-    "Could not resolve exactly one Kecamatan Sidoarjo boundary relation. " +
-    "No fallback to Kabupaten Sidoarjo or a guessed bounding box is allowed. " +
-    "Check the candidate list and provide a verified boundary if needed. " +
+    "Could not resolve exactly one Kecamatan Sidoarjo boundary relation at admin_level=6. " +
+    "No fallback to a village boundary, Kabupaten boundary, or guessed bounding box is allowed. " +
+    "Verify an official boundary relation and adjust the resolver only with evidence. " +
     JSON.stringify(summary)
   );
 }
 
 const district = candidates[0];
+console.log(`[Boundary] Selected OSM relation ${district.id}: ${district.tags.name} (admin_level=6)`);
+
 const dataQuery = `[out:json][timeout:240];
 relation(${district.id})->.district;
 .district map_to_area -> .district_area;
@@ -124,6 +131,13 @@ const counts = {
   tourism: count((tags) => Boolean(tags.tourism)),
   historic: count((tags) => Boolean(tags.historic))
 };
+
+if (counts.roads === 0 || counts.buildings === 0) {
+  throw new Error(
+    "The extract returned no roads or no building footprints. " +
+    "Do not accept an empty or incomplete map dataset. Counts: " + JSON.stringify(counts)
+  );
+}
 
 await mkdir(outDir, { recursive: true });
 await writeFile(
