@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/fetch-central-sidoarjo.mjs"
+      - "scripts/build-city-tiles.mjs"
       - "package.json"
       - ".github/workflows/fetch-central-sidoarjo.yml"
   issues:
@@ -36,7 +37,6 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Node.js
-        if: github.event_name != 'issues'
         uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -65,17 +65,23 @@ jobs:
           github-token: ${{ github.token }}
           path: data/generated
 
+      - name: Build spatial city tiles
+        run: node scripts/build-city-tiles.mjs
+
       - name: Show generated data summary
         run: |
           cat data/generated/manifest.json
           du -h data/generated/*
+          du -h public/data/city-index.json public/data/tiles/*.json | tail -n 10
 
       - name: Upload map data artifact
         if: github.event_name != 'issues'
         uses: actions/upload-artifact@v4
         with:
           name: cia-traffic-3d-central-sidoarjo-map-data
-          path: data/generated/
+          path: |
+            data/generated/
+            public/data/
           if-no-files-found: error
           retention-days: 30
 
@@ -93,7 +99,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/generated/
+          git add data/generated/ public/data/
           if git diff --cached --quiet; then
             echo "No generated map-data changes to commit."
           else
