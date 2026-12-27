@@ -49,3 +49,21 @@
   #main-menu.overlay{padding:12px}
   .main-menu-card{width:min(460px,96vw)}
 }
+
+
+/* TRAFFIC FLOW mode */
+.menu-modes #mode-weave{
+  grid-column:1 / -1;
+  min-height:64px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  border:1px solid #e7b76e80;
+  background:linear-gradient(105deg,#8d581c,#573d20);
+}
+.menu-modes #mode-weave b{color:#ffe2b1}
+.menu-modes #mode-weave small{color:#f4dfc4}
+.mission-heading #mission-mode-label{color:#f2cb8e}
+@media(max-width:520px){
+  .menu-modes #mode-weave{min-height:62px}
+}
