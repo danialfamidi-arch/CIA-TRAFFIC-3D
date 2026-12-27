@@ -4,9 +4,11 @@ const $ = (id) => document.getElementById(id);
 const state = {
   index:null, scene:null, camera:null, renderer:null, bike:null,
   worldTiles:new Map(), requested:new Set(), roadIds:new Set(), roadRoot:null,
+  trafficRoot:null,trafficPaths:[],trafficPathIds:new Set(),trafficSpawned:new Set(),trafficVehicles:[],trafficSpawnTimer:0,
+  landmarks:[],missions:[],missionIndex:0,missionTarget:null,missionMarker:null,missionUiTimer:0,
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
-  lastTime:0,loaded:0
+  lastTime:0,loaded:0,coins:0
 };
 const colors = {
   sky:0x9fc0ce,ground:0x777d75,road:0x30363a,
@@ -30,6 +32,8 @@ function makeRenderer(){
   state.scene=new THREE.Scene();
   state.roadRoot=new THREE.Group();
   state.scene.add(state.roadRoot);
+  state.trafficRoot=new THREE.Group();
+  state.scene.add(state.trafficRoot);
   state.scene.background=new THREE.Color(colors.sky);
   state.scene.fog=new THREE.FogExp2(0x9fb9c2,0.00028);
   state.camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,2500);
@@ -117,11 +121,55 @@ function addBuilding(tile,b){
   const height=Math.max(2.5,Math.min(80,Number(b.height)||6));
   const geometry=new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false,curveSegments:1});
   geometry.rotateX(-Math.PI/2);
-  const buildingMat=new THREE.MeshStandardMaterial({color:buildingColor(b.kind),roughness:.86,metalness:.02});
-  const mesh=new THREE.Mesh(geometry,buildingMat);
-  mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
-  mesh.castShadow=false;mesh.receiveShadow=true;tile.group.add(mesh);
-
+  const color=buildingColor(b.kind);
+  if(!tile.buildingBatches.has(color))tile.buildingBatches.set(color,[]);
+  tile.buildingBatches.get(color).push(geometry);
+}
+function mergeTileBuildingBatches(tile){
+  for(const [color,geometries] of tile.buildingBatches){
+    if(!geometries.length)continue;
+    const merged=mergeGeometryList(geometries);
+    for(const geometry of geometries)geometry.dispose();
+    const mesh=new THREE.Mesh(merged,new THREE.MeshStandardMaterial({color,roughness:.88,metalness:.02}));
+    mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
+    mesh.castShadow=false;mesh.receiveShadow=true;tile.group.add(mesh);
+  }
+  tile.buildingBatches.clear();
+}
+function mergeGeometryList(geometries){
+  const first=geometries[0];
+  const positionSize=geometries.reduce((sum,g)=>sum+g.getAttribute("position").array.length,0);
+  const normalSize=geometries.reduce((sum,g)=>sum+(g.getAttribute("normal")?.array.length??0),0);
+  const uvSize=geometries.reduce((sum,g)=>sum+(g.getAttribute("uv")?.array.length??0),0);
+  const indexSize=geometries.reduce((sum,g)=>sum+(g.index?.array.length??g.getAttribute("position").count),0);
+  const positions=new Float32Array(positionSize);
+  const normals=normalSize?new Float32Array(normalSize):null;
+  const uvs=uvSize?new Float32Array(uvSize):null;
+  const IndexArray=positionSize/3>65535?Uint32Array:Uint16Array;
+  const indices=new IndexArray(indexSize);
+  let po=0,no=0,uo=0,io=0,vo=0;
+  for(const geometry of geometries){
+    const p=geometry.getAttribute("position");
+    positions.set(p.array,po);po+=p.array.length;
+    const n=geometry.getAttribute("normal");
+    if(normals&&n){normals.set(n.array,no);no+=n.array.length;}
+    const uv=geometry.getAttribute("uv");
+    if(uvs&&uv){uvs.set(uv.array,uo);uo+=uv.array.length;}
+    if(geometry.index){
+      const source=geometry.index.array;
+      for(let i=0;i<source.length;i++)indices[io++]=source[i]+vo;
+    }else{
+      for(let i=0;i<p.count;i++)indices[io++]=vo+i;
+    }
+    vo+=p.count;
+  }
+  const merged=new THREE.BufferGeometry();
+  merged.setAttribute("position",new THREE.BufferAttribute(positions,3));
+  if(normals)merged.setAttribute("normal",new THREE.BufferAttribute(normals,3));
+  if(uvs)merged.setAttribute("uv",new THREE.BufferAttribute(uvs,2));
+  merged.setIndex(new THREE.BufferAttribute(indices,1));
+  merged.computeBoundingSphere();
+  return merged;
 }
 function buildingColor(kind){
   const s=String(kind||"").toLowerCase();
@@ -138,13 +186,17 @@ function loadTile(meta){
     .then(r=>{if(!r.ok)throw new Error(`Tile ${meta.file}: HTTP ${r.status}`);return r.json();})
     .then(data=>{
       const group=new THREE.Group();
-      const tile={id:data.id,tx:data.tx,tz:data.tz,group,loading:false};
+      const tile={id:data.id,tx:data.tx,tz:data.tz,group,loading:false,buildingBatches:new Map()};
       state.scene.add(group);
-      for(const road of data.roads??[])addRoad(tile,road);
+      for(const road of data.roads??[]){
+        addRoad(tile,road);
+        registerTrafficPath(tile,road);
+      }
       for(const building of data.buildings??[])addBuilding(tile,building);
+      mergeTileBuildingBatches(tile);
       for(const p of data.pois??[]){
-        const marker=new THREE.Mesh(new THREE.CylinderGeometry(.35,.35,1.2,8),new THREE.MeshStandardMaterial({color:0xd8b35e,emissive:0x2a1800}));
-        marker.position.set(p.point[0]+data.tx*state.index.tile_size_m,.6,p.point[1]+data.tz*state.index.tile_size_m);
+        const marker=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.7,8),new THREE.MeshStandardMaterial({color:0xd8b35e,emissive:0x2a1800}));
+        marker.position.set(p.point[0]+data.tx*state.index.tile_size_m,.35,p.point[1]+data.tz*state.index.tile_size_m);
         group.add(marker);
       }
       state.worldTiles.set(meta.id,tile);
@@ -178,12 +230,211 @@ function updateStreaming(){
 function disposeGroup(group){
   group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});
 }
+
+function registerTrafficPath(tile,road){
+  if(state.trafficPathIds.has(road.id))return;
+  const allowed=["primary","secondary","tertiary","residential","unclassified","living_street"];
+  if(!allowed.includes(road.kind)||!Array.isArray(road.points)||road.points.length<2)return;
+  const offsetX=tile.tx*state.index.tile_size_m;
+  const offsetZ=tile.tz*state.index.tile_size_m;
+  const points=road.points.map(p=>[p[0]+offsetX,p[1]+offsetZ]);
+  const cumulative=[0];
+  let total=0;
+  for(let i=1;i<points.length;i++){
+    total+=Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]);
+    cumulative.push(total);
+  }
+  if(total<75)return;
+  state.trafficPathIds.add(road.id);
+  state.trafficPaths.push({id:road.id,kind:road.kind,points,cumulative,total});
+}
+function createTrafficVehicle(type,color){
+  const group=new THREE.Group();
+  const bodyMat=new THREE.MeshStandardMaterial({color,metalness:.32,roughness:.42});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x171b20,roughness:.82});
+  const glassMat=new THREE.MeshStandardMaterial({color:0x66838d,metalness:.25,roughness:.25});
+  const lampMat=new THREE.MeshStandardMaterial({color:0xffd98a,emissive:0x6b4512});
+  const tailMat=new THREE.MeshStandardMaterial({color:0xff3030,emissive:0x7a0000});
+  const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;group.add(m);return m;};
+  const wheel=(x,z,r)=>{
+    const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,.13,10),darkMat);
+    m.rotation.z=Math.PI/2;m.position.set(x,r,z);group.add(m);
+  };
+  if(type==="motor"){
+    const tire=new THREE.Mesh(new THREE.TorusGeometry(.28,.08,8,16),darkMat);
+    tire.rotation.y=Math.PI/2;tire.position.set(0,.3,-.78);group.add(tire);
+    const rear=tire.clone();rear.position.z=.78;group.add(rear);
+    box(.28,.3,.75,bodyMat,0,.72,0);
+    box(.24,.36,.3,darkMat,0,.96,-.18);
+    box(.48,.045,.06,darkMat,0,1.08,-.25);
+    box(.13,.08,.06,lampMat,0,.88,-.42);
+  }else{
+    box(1.72,.52,3.45,bodyMat,0,.62,0);
+    box(1.48,.68,1.65,glassMat,0,1.18,-.15);
+    box(1.45,.12,.6,bodyMat,0,1.52,-.18);
+    for(const x of [-.78,.78])for(const z of [-1.08,1.08])wheel(x,z,.34);
+    box(.24,.14,.05,lampMat,-.55,.78,-1.74);
+    box(.24,.14,.05,lampMat,.55,.78,-1.74);
+    box(.24,.12,.05,tailMat,-.55,.77,1.74);
+    box(.24,.12,.05,tailMat,.55,.77,1.74);
+  }
+  return group;
+}
+function nearestPathPosition(path){
+  let best={distance:Infinity,progress:0,index:0};
+  for(let i=0;i<path.points.length-1;i++){
+    const a=path.points[i],b=path.points[i+1];
+    const dx=b[0]-a[0],dz=b[1]-a[1],len2=dx*dx+dz*dz;
+    if(len2<.001)continue;
+    const t=THREE.MathUtils.clamp(((state.x-a[0])*dx+(state.z-a[1])*dz)/len2,0,1);
+    const x=a[0]+dx*t,z=a[1]+dz*t;
+    const distance=Math.hypot(state.x-x,state.z-z);
+    if(distance<best.distance){
+      const segmentLength=Math.sqrt(len2);
+      best={distance,progress:path.cumulative[i]+segmentLength*t,index:i};
+    }
+  }
+  return best;
+}
+function spawnTrafficNearby(){
+  if(state.trafficVehicles.length>=14)return;
+  for(const path of state.trafficPaths){
+    if(state.trafficVehicles.length>=14)break;
+    if(state.trafficSpawned.has(path.id))continue;
+    const near=nearestPathPosition(path);
+    if(near.distance>210)continue;
+    const dir=Math.random()<.5?1:-1;
+    const type=Math.random()<.24?"motor":"car";
+    const colors=[0xe5e5df,0x315c79,0x9a3e34,0x343a42,0xc2a45f,0x42634d];
+    const group=createTrafficVehicle(type,colors[Math.floor(Math.random()*colors.length)]);
+    state.trafficRoot.add(group);
+    state.trafficVehicles.push({
+      group,path,progress:near.progress,dir,
+      speed:type==="motor"?18+Math.random()*12:16+Math.random()*18,
+      laneOffset:1.2+Math.random()*.45,type
+    });
+    state.trafficSpawned.add(path.id);
+  }
+}
+function sampleTrafficPath(path,progress,dir,laneOffset){
+  let s=progress;
+  while(s<0)s+=path.total;
+  while(s>path.total)s-=path.total;
+  let i=0;
+  while(i<path.cumulative.length-2&&path.cumulative[i+1]<s)i++;
+  const a=path.points[i],b=path.points[i+1];
+  let dx=b[0]-a[0],dz=b[1]-a[1];
+  const length=Math.hypot(dx,dz)||1;
+  const local=THREE.MathUtils.clamp((s-path.cumulative[i])/length,0,1);
+  dx=dx/length*dir;dz=dz/length*dir;
+  const centerX=THREE.MathUtils.lerp(a[0],b[0],local);
+  const centerZ=THREE.MathUtils.lerp(a[1],b[1],local);
+  const sideX=dz,sideZ=-dx;
+  return {
+    x:centerX+sideX*laneOffset,
+    z:centerZ+sideZ*laneOffset,
+    yaw:Math.atan2(dx,-dz)
+  };
+}
+function updateTraffic(dt){
+  state.trafficSpawnTimer-=dt;
+  if(state.trafficSpawnTimer<=0){
+    spawnTrafficNearby();
+    state.trafficSpawnTimer=1.2;
+  }
+  for(let i=state.trafficVehicles.length-1;i>=0;i--){
+    const vehicle=state.trafficVehicles[i];
+    vehicle.progress+=vehicle.dir*(vehicle.speed/3.6)*dt;
+    const point=sampleTrafficPath(vehicle.path,vehicle.progress,vehicle.dir,vehicle.laneOffset);
+    vehicle.group.position.set(point.x,.04,point.z);
+    vehicle.group.rotation.y=-point.yaw;
+    const d=Math.hypot(vehicle.group.position.x-state.x,vehicle.group.position.z-state.z);
+    if(d>650){
+      state.trafficRoot.remove(vehicle.group);
+      disposeGroup(vehicle.group);
+      state.trafficSpawned.delete(vehicle.path.id);
+      state.trafficVehicles.splice(i,1);
+    }
+  }
+}
+function prepareMissions(){
+  const find=(pattern)=>state.landmarks.find(p=>pattern.test(p.name));
+  const specs=[
+    {title:"Kunjungi Masjid Agung",description:"Datangi Masjid Agung Sidoarjo dengan berkendara tertib.",pattern:/^Masjid Agung Sidoarjo$/i,reward:100},
+    {title:"Tujuan berikutnya: Kantor Pos",description:"Lanjutkan perjalanan menuju Kantor Pos Sidoarjo.",pattern:/^Kantor Pos Sidoarjo$/i,reward:150},
+    {title:"Eksplorasi Lippo Plaza",description:"Selesaikan perjalanan ke Lippo Plaza Sidoarjo.",pattern:/^Lippo Plaza Sidoarjo$/i,reward:200}
+  ];
+  state.missions=specs.map(s=>({...s,target:find(s.pattern)})).filter(m=>m.target);
+  state.missionIndex=0;
+  setMissionTarget();
+}
+function setMissionTarget(){
+  if(state.missionMarker){
+    state.scene.remove(state.missionMarker);
+    disposeGroup(state.missionMarker);
+    state.missionMarker=null;
+  }
+  state.missionTarget=state.missions[state.missionIndex]?.target??null;
+  if(state.missionTarget){
+    const marker=new THREE.Group();
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(5,.35,8,28),new THREE.MeshStandardMaterial({color:0xffd36c,emissive:0x6e4210,metalness:.3,roughness:.35}));
+    ring.rotation.x=Math.PI/2;ring.position.y=.25;marker.add(ring);
+    const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.55,8,10,1,true),new THREE.MeshBasicMaterial({color:0xffd36c,transparent:true,opacity:.2,side:THREE.DoubleSide}));
+    beam.position.y=4.5;marker.add(beam);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(.65,10,8),new THREE.MeshBasicMaterial({color:0xffe7a2}));
+    cap.position.y=8.7;marker.add(cap);
+    marker.position.set(state.missionTarget.x,0,state.missionTarget.z);
+    state.scene.add(marker);state.missionMarker=marker;
+  }
+  updateMissionPanel(true);
+}
+function updateMissionPanel(force=false){
+  if(!state.missions.length){
+    $("mission-title").textContent="Eksplorasi kota";
+    $("mission-objective").textContent="Data POI misi belum tersedia.";
+    $("mission-progress").style.width="0%";
+    return;
+  }
+  if(state.missionIndex>=state.missions.length){
+    $("mission-title").textContent="Semua misi selesai";
+    $("mission-objective").textContent="Kamu telah mengunjungi semua tujuan awal.";
+    $("mission-progress").style.width="100%";
+    return;
+  }
+  const mission=state.missions[state.missionIndex];
+  const distance=state.missionTarget?Math.round(Math.hypot(state.missionTarget.x-state.x,state.missionTarget.z-state.z)):0;
+  $("mission-title").textContent=`MISI ${state.missionIndex+1}/${state.missions.length} · ${mission.title}`;
+  $("mission-objective").textContent=`${mission.description} Jarak ${distance} m`;
+  $("mission-progress").style.width=`${Math.max(4,100*state.missionIndex/state.missions.length)}%`;
+}
+function updateMissions(dt){
+  if(state.missionMarker){
+    state.missionMarker.rotation.y+=dt*.8;
+    const distance=Math.hypot(state.missionTarget.x-state.x,state.missionTarget.z-state.z);
+    state.missionUiTimer-=dt;
+    if(state.missionUiTimer<=0){
+      updateMissionPanel();
+      state.missionUiTimer=.35;
+    }
+    if(distance<24){
+      const finished=state.missions[state.missionIndex];
+      state.coins+=finished.reward;
+      state.missionIndex++;
+      $("message").textContent=`Misi selesai +${finished.reward} koin`;
+      setMissionTarget();
+    }
+  }else{
+    state.missionUiTimer-=dt;
+    if(state.missionUiTimer<=0){updateMissionPanel();state.missionUiTimer=1;}
+  }
+}
+
 function updateBike(dt){
   const throttle=state.throttle?1:0,brake=state.brake?1:0;
   const accel=throttle?12:0;
   state.speed+=accel*dt;
   state.speed-= (brake?26:4.5)*dt;
-  state.speed=THREE.MathUtils.clamp(state.speed,0,95);
+  state.speed=THREE.MathUtils.clamp(state.speed,0,60);
   const steer=(state.left?1:0)-(state.right?1:0);
   const speedFactor=.25+state.speed/80;
   state.yaw+=steer*1.8*speedFactor*dt;
@@ -192,7 +443,7 @@ function updateBike(dt){
   state.z-=Math.cos(state.yaw)*forward*dt;
   state.distance+=forward*dt;
   state.bike.position.set(state.x,0,state.z);
-  state.bike.rotation.y=state.yaw;
+  state.bike.rotation.y=-state.yaw;
   $("speed").textContent=Math.round(state.speed);
   $("distance").textContent=Math.round(state.distance);
 }
@@ -209,6 +460,8 @@ function animate(time){
   const dt=Math.min(.04,(time-state.lastTime)/1000);state.lastTime=time;
   if(!state.paused && state.index){
     updateBike(dt);
+    updateTraffic(dt);
+    updateMissions(dt);
     updateCamera(dt);
     updateStreaming();
   }
@@ -231,7 +484,7 @@ function bindControls(){
   $("resume").addEventListener("click",()=>pause(false));
   $("restart").addEventListener("click",()=>{
     state.x=state.index.player_start.x;state.z=state.index.player_start.z;
-    state.yaw=0;state.speed=0;state.distance=0;pause(false);
+    state.yaw=0;state.speed=0;state.distance=0;state.missionIndex=0;state.coins=0;setMissionTarget();pause(false);
   });
   addEventListener("keydown",e=>{
     if(e.key==="ArrowLeft"||e.key==="a")state.left=true;
@@ -255,7 +508,9 @@ async function boot(){
     if(!response.ok)throw new Error("Indeks peta belum tersedia di public/data/city-index.json");
     state.index=await response.json();
     state.x=state.index.player_start.x;state.z=state.index.player_start.z;
+    state.landmarks=state.index.landmarks??[];
     makeBike();bindControls();
+    prepareMissions();
     setLoading(18,"Membaca data jalan dan bangunan…");
     updateStreaming();
     await new Promise(resolve=>setTimeout(resolve,1400));
