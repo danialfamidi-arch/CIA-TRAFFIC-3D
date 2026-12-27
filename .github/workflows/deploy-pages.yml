@@ -24,15 +24,16 @@ jobs:
         with:
           enablement: true
 
-      - name: Assemble static game site
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Prepare static game site with bundled Three.js
         run: |
-          set -euo pipefail
-          mkdir -p site
-          cp index.html site/
-          cp -R src site/src
-          cp -R public site/public
-          if [ -f manifest.webmanifest ]; then cp manifest.webmanifest site/; fi
-          if [ -f sw.js ]; then cp sw.js site/; fi
+          npm install
+          npm run prepare:web
+          mv www site
           cat > site/404.html <<'EOF'
           <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CIA TRAFFIC 3D</title></head><body style="font-family:system-ui;background:#101820;color:white;padding:2rem"><h1>CIA TRAFFIC 3D</h1><p>Halaman tidak ditemukan. Kembali ke <a href="./" style="color:#9ee5c0">game</a>.</p></body></html>
           EOF
