@@ -93,13 +93,16 @@ function addRoad(tile,road){
   state.roadIds.add(road.id);
   const points=road.points;
   if(!Array.isArray(points)||points.length<2)return;
+  const kind=String(road.kind??"");
+  const laneCount=Number.parseInt(road.lanes,10);
   let width=5.5;
-  const k=road.kind;
-  if(["motorway","trunk","primary"].includes(k))width=12;
-  else if(["secondary","tertiary"].includes(k))width=8;
-  else if(["residential","unclassified","living_street"].includes(k))width=5.5;
-  else if(["service","track","footway","path","cycleway"].includes(k))width=2;
-  const vertices=[],indices=[];
+  if(Number.isFinite(laneCount)&&laneCount>0)width=THREE.MathUtils.clamp(laneCount*3.15+1,3.5,16);
+  else if(["motorway","trunk","primary"].includes(kind))width=11;
+  else if(["secondary","tertiary"].includes(kind))width=8;
+  else if(["residential","unclassified","living_street"].includes(kind))width=5.5;
+  else if(["service","track","footway","path","cycleway"].includes(kind))width=2.2;
+
+  const vertices=[],indices=[],markVertices=[],markIndices=[];
   for(let i=0;i<points.length-1;i++){
     const a=points[i],b=points[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
     if(len<.05)continue;
@@ -107,11 +110,39 @@ function addRoad(tile,road){
     const base=vertices.length/3;
     vertices.push(a[0]+px,.035,a[1]+pz,a[0]-px,.035,a[1]-pz,b[0]+px,.035,b[1]+pz,b[0]-px,.035,b[1]-pz);
     indices.push(base,base+2,base+1,base+1,base+2,base+3);
+
+    if(width>=4.5 && !["footway","path","cycleway","track","service"].includes(kind)){
+      const dashStep=road.oneway==="yes"?16:15;
+      const dashLength=road.oneway==="yes"?5:4.5;
+      const perpX=-dz/len*.065,perpZ=dx/len*.065;
+      for(let along=2;along<len-1;along+=dashStep){
+        const t0=along/len,t1=Math.min(1,(along+dashLength)/len);
+        const sx=THREE.MathUtils.lerp(a[0],b[0],t0),sz=THREE.MathUtils.lerp(a[1],b[1],t0);
+        const ex=THREE.MathUtils.lerp(a[0],b[0],t1),ez=THREE.MathUtils.lerp(a[1],b[1],t1);
+        const m=markVertices.length/3;
+        markVertices.push(sx+perpX,.058,sz+perpZ,sx-perpX,.058,sz-perpZ,ex+perpX,.058,ez+perpZ,ex-perpX,.058,ez-perpZ);
+        markIndices.push(m,m+2,m+1,m+1,m+2,m+3);
+      }
+    }
   }
   if(!indices.length)return;
-  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();
-  const mat=new THREE.MeshStandardMaterial({color:colors.road,roughness:.95,side:THREE.DoubleSide});
-  const mesh=new THREE.Mesh(g,mat);mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);mesh.receiveShadow=true;state.roadRoot.add(mesh);
+  const g=new THREE.BufferGeometry();
+  g.setAttribute("position",new THREE.Float32BufferAttribute(vertices,3));
+  g.setIndex(indices);g.computeVertexNormals();
+  const roadColor=road.surface==="paved"||road.surface==="asphalt"?0x353a3e:0x474b49;
+  const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:roadColor,roughness:.96,side:THREE.DoubleSide}));
+  mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
+  mesh.receiveShadow=true;state.roadRoot.add(mesh);
+
+  if(markIndices.length){
+    const mg=new THREE.BufferGeometry();
+    mg.setAttribute("position",new THREE.Float32BufferAttribute(markVertices,3));
+    mg.setIndex(markIndices);mg.computeVertexNormals();
+    const markColor=road.oneway==="yes"?0xe8e8d8:0xe6c85d;
+    const marking=new THREE.Mesh(mg,new THREE.MeshBasicMaterial({color:markColor,side:THREE.DoubleSide}));
+    marking.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
+    state.roadRoot.add(marking);
+  }
 }
 function addBuilding(tile,b){
   const ring=b.rings?.[0];if(!ring||ring.length<4)return;
