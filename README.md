@@ -42,3 +42,7 @@ The extracted base map is not yet a complete 3D reconstruction. OSM building foo
 ## Licensing
 
 OSM-derived data is ODbL 1.0 and requires attribution. Third-party code and assets retain their own licenses. See `data/SOURCES.md`.
+
+## Browser preview / installable web app
+
+The repository includes a landscape PWA manifest, SVG icon and service worker for on-demand caching of the map tiles. A GitHub Pages deployment workflow is available as a manual workflow. Before using it, enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository settings. The connected GitHub integration cannot create the Pages site itself (GitHub returns a permission error), so the web preview is not published yet.
