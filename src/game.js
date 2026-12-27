@@ -521,7 +521,7 @@ function spawnTrafficNearby(){
     state.trafficVehicles.push({
       group,path,progress:near.progress,dir,
       speed:type==="motor"?22+Math.random()*12:20+Math.random()*17,
-      laneOffset:1.2+Math.random()*.45,type,wasAhead:false,passed:false
+      laneOffset:2.25+Math.random()*.25,type,wasAhead:false,passed:false
     });
     state.trafficSpawned.add(path.id);
   }
@@ -588,7 +588,7 @@ function updateWeaveScoring(){
     if(ahead>5 && side<7)vehicle.wasAhead=true;
     if(vehicle.wasAhead && ahead<-5){
       vehicle.passed=true;
-      if(side>=2.6){
+      if(side>=2.2){
         state.weavePasses++;
         state.coins+=25;
         $("message").textContent="Jalur aman dilewati +25";
@@ -653,6 +653,7 @@ function setMissionBackdrop(url=""){
 }
 function updateMissionPanel(force=false){
   if(state.mode==="weave"){
+    $("mission-mode-label").textContent="TRAFFIC FLOW";
     setMissionBackdrop("");
     $("mission-title").textContent="TRAFFIC FLOW";
     $("mission-objective").textContent=`Lewati kendaraan dengan jarak aman. Aman: ${state.weavePasses} · Jaga jarak dan hindari kontak.`;
@@ -660,6 +661,7 @@ function updateMissionPanel(force=false){
     return;
   }
   if(state.mode==="free"){
+    $("mission-mode-label").textContent="FREE RIDE";
     setMissionBackdrop("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg");
     $("mission-title").textContent="FREE RIDE";
     $("mission-objective").textContent="Jelajahi jalan dan landmark pusat kota Sidoarjo.";
@@ -667,6 +669,7 @@ function updateMissionPanel(force=false){
     return;
   }
   if(state.mode==="endless"){
+    $("mission-mode-label").textContent="ENDLESS TRAFFIC";
     setMissionBackdrop("https://upload.wikimedia.org/wikipedia/commons/1/10/Alun-alun_Sidoarjo.jpg");
     $("mission-title").textContent="ENDLESS TRAFFIC";
     $("mission-objective").textContent=`Jarak perjalanan ${Math.round(state.distance)} m · berkendara tertib dan hindari kendaraan.`;
@@ -687,6 +690,7 @@ function updateMissionPanel(force=false){
     $("mission-progress").style.width="100%";
     return;
   }
+  $("mission-mode-label").textContent=state.mode==="delivery"?"DELIVERY JOB":"CAREER MODE";
   const mission=state.missions[state.missionIndex];
   setMissionBackdrop(/masjid agung/i.test(mission.target?.name||"")
     ? "https://upload.wikimedia.org/wikipedia/commons/6/6d/Masjid_Agung_Sidoarjo_-_panoramio.jpg"
@@ -771,6 +775,8 @@ function updateCamera(dt){
   state.camera.position.lerp(desired,1-Math.exp(-(state.mode==="weave"?6:4)*dt));
   const look=state.bike.position.clone().addScaledVector(forward,state.mode==="weave"?7:4).add(new THREE.Vector3(0,1.25,0));
   state.camera.lookAt(look);
+  state.camera.fov=state.mode==="weave"?72:62;
+  state.camera.updateProjectionMatrix();
 }
 function animate(time){
   requestAnimationFrame(animate);
@@ -797,10 +803,12 @@ function startMode(mode){
   state.x=state.index.player_start.x;state.z=state.index.player_start.z;
   state.yaw=0;state.speed=0;state.distance=0;
   state.paused=false;
+  $("mission-mode-label").textContent=mode==="weave"?"TRAFFIC FLOW":mode==="career"?"CAREER MODE":mode==="free"?"FREE RIDE":mode==="endless"?"ENDLESS TRAFFIC":"DELIVERY JOB";
+  $("coin-label").textContent=mode==="weave"?"SKOR":"KOIN";
   $("main-menu").classList.add("hidden");
   $("pause-screen").classList.add("hidden");
   if(mode==="weave"){
-    state.coins=0;state.weavePasses=0;state.weavePenaltyAt=0;
+    state.coins=0;state.weavePasses=0;state.weavePenaltyAt=0;state.trafficSpawnTimer=0;
     state.missions=[];state.missionIndex=0;setMissionTarget();
     $("mission-title").textContent="TRAFFIC FLOW";
     $("message").textContent="Cari jalur yang aman di arus kendaraan";
