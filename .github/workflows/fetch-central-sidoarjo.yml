@@ -1,0 +1,65 @@
+name: Fetch Central Sidoarjo Map Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_to_repository:
+        description: "Commit generated GeoJSON to data/generated (only if under 50 MB)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-map-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Fetch OSM boundary, roads, buildings and POIs
+        run: npm run map:fetch
+
+      - name: Show generated data summary
+        run: |
+          cat data/generated/manifest.json
+          du -h data/generated/*
+
+      - name: Upload map data artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cia-traffic-3d-central-sidoarjo-map-data
+          path: data/generated/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Commit generated data (optional)
+        if: inputs.commit_to_repository
+        run: |
+          set -euo pipefail
+          size_bytes=$(wc -c < data/generated/central-sidoarjo.geojson)
+          if [ "$size_bytes" -gt 50000000 ]; then
+            echo "GeoJSON exceeds 50 MB. Artifact was uploaded, but it will not be committed to Git."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/generated/
+          if git diff --cached --quiet; then
+            echo "No generated map-data changes to commit."
+          else
+            git commit -m "Add generated central Sidoarjo OSM map data"
+            git push
+          fi
