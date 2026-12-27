@@ -514,7 +514,7 @@ function spawnTrafficNearby(){
     const near=nearestPathPosition(path);
     if(near.distance>(state.mode==="weave"?360:210))continue;
     const dir=Math.random()<.5?1:-1;
-    const type=Math.random()<(state.mode==="weave"?.34:.24)?"motor":"car";
+    const type=Math.random()<(state.mode==="weave" ? 0.34 : 0.24)?"motor":"car";
     const colors=[0xe5e5df,0x315c79,0x9a3e34,0x343a42,0xc2a45f,0x42634d];
     const group=createTrafficVehicle(type,colors[Math.floor(Math.random()*colors.length)]);
     state.trafficRoot.add(group);
@@ -775,8 +775,6 @@ function updateCamera(dt){
   state.camera.position.lerp(desired,1-Math.exp(-(state.mode==="weave"?6:4)*dt));
   const look=state.bike.position.clone().addScaledVector(forward,state.mode==="weave"?7:4).add(new THREE.Vector3(0,1.25,0));
   state.camera.lookAt(look);
-  state.camera.fov=state.mode==="weave"?72:62;
-  state.camera.updateProjectionMatrix();
 }
 function animate(time){
   requestAnimationFrame(animate);
@@ -803,6 +801,8 @@ function startMode(mode){
   state.x=state.index.player_start.x;state.z=state.index.player_start.z;
   state.yaw=0;state.speed=0;state.distance=0;
   state.paused=false;
+  state.camera.fov=mode==="weave"?72:62;
+  state.camera.updateProjectionMatrix();
   $("mission-mode-label").textContent=mode==="weave"?"TRAFFIC FLOW":mode==="career"?"CAREER MODE":mode==="free"?"FREE RIDE":mode==="endless"?"ENDLESS TRAFFIC":"DELIVERY JOB";
   $("coin-label").textContent=mode==="weave"?"SKOR":"KOIN";
   $("main-menu").classList.add("hidden");
