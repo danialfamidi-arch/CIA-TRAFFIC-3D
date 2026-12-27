@@ -52,9 +52,23 @@
         <p>Jelajahi pusat kota Sidoarjo.</p>
         <button id="resume" class="primary">LANJUTKAN</button>
         <button id="restart" class="secondary">ULANGI PERJALANAN</button>
+        <button id="back-menu" class="secondary">MENU UTAMA</button>
       </div>
     </div>
-    <div class="attribution">Map data © OpenStreetMap contributors · ODbL 1.0</div>
+    <div id="main-menu" class="overlay hidden">
+      <div class="load-card main-menu-card">
+        <div class="menu-brand">CIA <span>TRAFFIC</span> 3D</div>
+        <p class="menu-subtitle">PUSAT KOTA SIDOARJO</p>
+        <div class="menu-modes">
+          <button id="mode-career" class="mode-primary"><b>CAREER MODE</b><small>Jalankan rangkaian misi landmark</small></button>
+          <button id="mode-free" class="mode-secondary"><b>FREE RIDE</b><small>Jelajahi kota tanpa target misi</small></button>
+          <button id="mode-endless" class="mode-secondary"><b>ENDLESS TRAFFIC</b><small>Jelajahi sejauh mungkin dengan tertib</small></button>
+          <button id="mode-delivery" class="mode-secondary"><b>DELIVERY JOB</b><small>Antarkan paket ke tujuan</small></button>
+        </div>
+        <p class="menu-footnote">Data peta © OpenStreetMap contributors · ODbL 1.0</p>
+      </div>
+    </div>
+    <div class="attribution">© OpenStreetMap contributors · ODbL 1.0</div>
   </main>
   <script type="module" src="./src/game.js"></script>
 </body>
