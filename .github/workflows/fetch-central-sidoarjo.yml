@@ -7,6 +7,8 @@ on:
       - "scripts/fetch-central-sidoarjo.mjs"
       - "package.json"
       - ".github/workflows/fetch-central-sidoarjo.yml"
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       commit_to_repository:
@@ -17,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: central-sidoarjo-map-extract
@@ -24,6 +27,7 @@ concurrency:
 
 jobs:
   fetch-map-data:
+    if: github.event_name != 'issues' || github.event.issue.title == '[CIA TRAFFIC 3D] Internal map extraction trigger'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -75,3 +79,15 @@ jobs:
             git commit -m "Add generated central Sidoarjo OSM map data"
             git push
           fi
+
+      - name: Close temporary trigger issue
+        if: always() && github.event_name == 'issues'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.update({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              state: "closed"
+            });
