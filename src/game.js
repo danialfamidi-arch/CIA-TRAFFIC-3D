@@ -6,6 +6,7 @@ const state = {
   worldTiles:new Map(), requested:new Set(), roadIds:new Set(), roadRoot:null,
   trafficRoot:null,trafficPaths:[],trafficPathIds:new Set(),trafficSpawned:new Set(),trafficVehicles:[],trafficSpawnTimer:0,
   landmarks:[],missions:[],missionIndex:0,missionTarget:null,missionMarker:null,missionUiTimer:0,
+  mode:"career",
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
   lastTime:0,loaded:0,coins:0
@@ -389,6 +390,18 @@ function setMissionTarget(){
   updateMissionPanel(true);
 }
 function updateMissionPanel(force=false){
+  if(state.mode==="free"){
+    $("mission-title").textContent="FREE RIDE";
+    $("mission-objective").textContent="Jelajahi jalan dan landmark pusat kota Sidoarjo.";
+    $("mission-progress").style.width="0%";
+    return;
+  }
+  if(state.mode==="endless"){
+    $("mission-title").textContent="ENDLESS TRAFFIC";
+    $("mission-objective").textContent=`Jarak perjalanan ${Math.round(state.distance)} m · berkendara tertib dan hindari kendaraan.`;
+    $("mission-progress").style.width=`${Math.min(100,state.distance/2500*100)}%`;
+    return;
+  }
   if(!state.missions.length){
     $("mission-title").textContent="Eksplorasi kota";
     $("mission-objective").textContent="Data POI misi belum tersedia.";
@@ -408,6 +421,10 @@ function updateMissionPanel(force=false){
   $("mission-progress").style.width=`${Math.max(4,100*state.missionIndex/state.missions.length)}%`;
 }
 function updateMissions(dt){
+  if(state.mode==="endless"){
+    state.missionUiTimer-=dt;
+    if(state.missionUiTimer<=0){updateMissionPanel();state.missionUiTimer=.6;}
+  }
   if(state.missionMarker){
     state.missionMarker.rotation.y+=dt*.8;
     const distance=Math.hypot(state.missionTarget.x-state.x,state.missionTarget.z-state.z);
@@ -475,6 +492,28 @@ function bindHold(id,key){
   el.addEventListener("pointerdown",down);
   ["pointerup","pointercancel","pointerleave"].forEach(t=>el.addEventListener(t,up));
 }
+function startMode(mode){
+  state.mode=mode;
+  state.x=state.index.player_start.x;state.z=state.index.player_start.z;
+  state.yaw=0;state.speed=0;state.distance=0;
+  state.paused=false;
+  $("main-menu").classList.add("hidden");
+  $("pause-screen").classList.add("hidden");
+  if(mode==="career"){
+    prepareMissions();
+  }else if(mode==="delivery"){
+    const destination=state.landmarks.find(p=>/^Lippo Plaza Sidoarjo$/i.test(p.name));
+    state.missions=destination?[{
+      title:"Antar paket ke Lippo Plaza",
+      description:"Antarkan paket ke Lippo Plaza Sidoarjo dengan mengikuti aturan jalan.",
+      target:destination,reward:200
+    }]:[];
+    state.missionIndex=0;setMissionTarget();
+  }else{
+    state.missions=[];state.missionIndex=0;setMissionTarget();
+  }
+  $("coins").textContent=state.coins;
+}
 function pause(v){
   state.paused=v;
   $("pause-screen").classList.toggle("hidden",!v);
@@ -484,10 +523,18 @@ function bindControls(){
   $("pause").addEventListener("click",()=>pause(true));
   $("resume").addEventListener("click",()=>pause(false));
   $("restart").addEventListener("click",()=>{
-    state.x=state.index.player_start.x;state.z=state.index.player_start.z;
-    state.yaw=0;state.speed=0;state.distance=0;state.missionIndex=0;state.coins=0;
-    $("coins").textContent="0";setMissionTarget();pause(false);
+    state.coins=0;
+    $("coins").textContent="0";
+    startMode(state.mode);
   });
+  $("back-menu").addEventListener("click",()=>{
+    pause(false);state.paused=true;
+    $("main-menu").classList.remove("hidden");
+  });
+  $("mode-career").addEventListener("click",()=>startMode("career"));
+  $("mode-free").addEventListener("click",()=>startMode("free"));
+  $("mode-endless").addEventListener("click",()=>startMode("endless"));
+  $("mode-delivery").addEventListener("click",()=>startMode("delivery"));
   addEventListener("keydown",e=>{
     if(e.key==="ArrowLeft"||e.key==="a")state.left=true;
     if(e.key==="ArrowRight"||e.key==="d")state.right=true;
@@ -519,7 +566,11 @@ async function boot(){
     if(state.worldTiles.size===0)throw new Error("Tile kota tidak dapat dimuat.");
     setLoading(100,"Kota Sidoarjo siap dijelajahi.");
     $("message").textContent="Kawasan Alun-Alun Sidoarjo";
-    setTimeout(()=>$("loading").classList.add("hidden"),500);
+    setTimeout(()=>{
+      $("loading").classList.add("hidden");
+      state.paused=true;
+      $("main-menu").classList.remove("hidden");
+    },500);
     requestAnimationFrame(animate);
   }catch(error){
     console.error(error);
