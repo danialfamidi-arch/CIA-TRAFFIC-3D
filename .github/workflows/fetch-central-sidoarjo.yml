@@ -1,6 +1,12 @@
 name: Fetch Central Sidoarjo Map Data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/fetch-central-sidoarjo.mjs"
+      - "package.json"
+      - ".github/workflows/fetch-central-sidoarjo.yml"
   workflow_dispatch:
     inputs:
       commit_to_repository:
@@ -11,6 +17,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: central-sidoarjo-map-extract
+  cancel-in-progress: false
 
 jobs:
   fetch-map-data:
