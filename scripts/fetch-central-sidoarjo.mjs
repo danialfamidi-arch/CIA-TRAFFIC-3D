@@ -43,8 +43,7 @@ async function requestOverpass(query, label) {
   throw new Error(`All Overpass endpoints failed for ${label}:\n${errors.join("\n")}`);
 }
 
-// Indonesia: admin_level=6 denotes a kecamatan; admin_level=7 denotes a desa/kelurahan.
-// Search exact district names globally and stop if the result is missing or ambiguous.
+// Indonesia OSM convention: admin_level=6 is Kecamatan; admin_level=7 is village.
 const discoverQuery = `[out:json][timeout:90];
 relation["boundary"="administrative"]
         ["admin_level"="6"]
@@ -71,7 +70,6 @@ if (candidates.length !== 1) {
   throw new Error(
     "Could not resolve exactly one Kecamatan Sidoarjo boundary relation at admin_level=6. " +
     "No fallback to a village boundary, Kabupaten boundary, or guessed bounding box is allowed. " +
-    "Verify an official boundary relation and adjust the resolver only with evidence. " +
     JSON.stringify(summary)
   );
 }
@@ -100,7 +98,10 @@ relation(${district.id})->.district;
 out body geom;`;
 
 const osm = await requestOverpass(dataQuery, "download roads, buildings, shops and POIs");
-const geojson = osmtogeojson(osm);
+console.log(`[Overpass] Returned ${osm.elements.length} OSM elements`);
+
+// flatProperties makes OSM tags directly available in feature.properties.
+const geojson = osmtogeojson(osm, { flatProperties: true });
 if (!geojson || geojson.type !== "FeatureCollection" || !Array.isArray(geojson.features)) {
   throw new Error("OSM-to-GeoJSON conversion did not produce a FeatureCollection");
 }
@@ -109,15 +110,19 @@ const boundaryId = `relation/${district.id}`;
 const boundaryFeature = geojson.features.find((feature) => feature.id === boundaryId);
 if (!boundaryFeature || !boundaryFeature.geometry ||
     !["Polygon", "MultiPolygon"].includes(boundaryFeature.geometry.type)) {
+  const relationInfo = osm.elements.find((item) => item.type === "relation" && item.id === district.id);
   throw new Error(
     `District relation ${boundaryId} was found, but its polygon geometry was not returned. ` +
-    "The script will not substitute a bounding box."
+    `Relation members: ${relationInfo?.members?.length ?? 0}. The script will not substitute a bounding box.`
   );
 }
 
 function tagsOf(feature) {
-  return feature.properties?.tags ?? {};
+  const properties = feature.properties ?? {};
+  if (properties.tags && typeof properties.tags === "object") return properties.tags;
+  return properties;
 }
+
 const count = (predicate) => geojson.features.filter((feature) => predicate(tagsOf(feature))).length;
 const counts = {
   total_features: geojson.features.length,
@@ -133,9 +138,15 @@ const counts = {
 };
 
 if (counts.roads === 0 || counts.buildings === 0) {
+  const diagnostic = geojson.features.slice(0, 5).map((feature) => ({
+    id: feature.id,
+    property_keys: Object.keys(feature.properties ?? {}),
+    properties_sample: feature.properties
+  }));
   throw new Error(
     "The extract returned no roads or no building footprints. " +
-    "Do not accept an empty or incomplete map dataset. Counts: " + JSON.stringify(counts)
+    "Counts: " + JSON.stringify(counts) +
+    " Feature diagnostics: " + JSON.stringify(diagnostic)
   );
 }
 
@@ -147,10 +158,7 @@ await writeFile(
 );
 await writeFile(
   `${outDir}/central-sidoarjo-boundary.geojson`,
-  JSON.stringify({
-    type: "FeatureCollection",
-    features: [boundaryFeature]
-  }),
+  JSON.stringify({ type: "FeatureCollection", features: [boundaryFeature] }),
   "utf8"
 );
 
