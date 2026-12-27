@@ -1,32 +1,37 @@
 /*
  CIA TRAFFIC 3D — central Sidoarjo OSM extraction template
- IMPORTANT:
- - Run only after confirming the central BWP/locality boundaries.
- - The locality-name list is a discovery aid based on the RDTR map, not a substitute
-   for the official BWP polygon.
- - Review returned boundary relations and manually clip to the official BWP boundary.
- - OSM data is ODbL; preserve OSM IDs and attribution.
+
+ First resolve one administrative relation:
+   boundary=administrative
+   admin_level=7
+   name=Sidoarjo OR name=Kecamatan Sidoarjo
+
+ The relation is a provisional OSM boundary, not a certified government polygon.
+ Compare it with the current official Sidoarjo Geoportal boundary before production.
+
+ Replace RELATION_ID below with the unique relation ID returned by the resolver.
+ Do not use a Kabupaten boundary or an invented bbox as a substitute.
 */
 
 [out:json][timeout:180];
 
-(
-  area["boundary"="administrative"]
-      ["name"~"^(Magersari|Sidokumpul|Lemahputro|Pekauman|Sidokare|Sidodadi|Bulusidokare|Pucang|Gebang|Bluru Kidul|Sekardangan|Rangkahkidul|Puncanganom|Jati|Suko|Lebo|Banjarbendo|Cemengkalang)$"]
-      ->.central_localities;
-);
+relation(RELATION_ID)->.district;
+.district map_to_area -> .district_area;
 
 (
-  way["highway"](area.central_localities);
-  way["building"](area.central_localities);
-  relation["building"](area.central_localities);
-  way["railway"](area.central_localities);
-  way["waterway"](area.central_localities);
-  way["leisure"~"^(park|garden|playground)$"](area.central_localities);
-  way["landuse"~"^(residential|commercial|retail|industrial|grass|recreation_ground)$"](area.central_localities);
-  node["amenity"](area.central_localities);
-  node["tourism"](area.central_localities);
-  node["historic"](area.central_localities);
+  .district;
+  nwr["highway"](area.district_area);
+  nwr["building"](area.district_area);
+  nwr["shop"](area.district_area);
+  nwr["railway"](area.district_area);
+  nwr["waterway"](area.district_area);
+  nwr["leisure"~"^(park|garden|playground|sports_centre)$"](area.district_area);
+  nwr["landuse"~"^(residential|commercial|retail|industrial|grass|recreation_ground)$"](area.district_area);
+  nwr["amenity"](area.district_area);
+  nwr["tourism"](area.district_area);
+  nwr["historic"](area.district_area);
+  nwr["natural"](area.district_area);
+  nwr["public_transport"](area.district_area);
 );
 
 out body geom;
