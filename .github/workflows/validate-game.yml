@@ -29,6 +29,8 @@ jobs:
         run: |
           node --check src/game.js
           node --check scripts/build-city-tiles.mjs
+          node --check scripts/validate-game-data.mjs
+          node --check sw.js
       - name: Verify required game and map files
         run: |
           test -s index.html
@@ -36,4 +38,4 @@ jobs:
           test -s src/game.js
           test -s public/data/city-index.json
           test -s data/generated/manifest.json
-          echo "CIA TRAFFIC 3D source and map files are present."
+          node scripts/validate-game-data.mjs
