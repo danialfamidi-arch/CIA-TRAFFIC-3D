@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#101820">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="CIA TRAFFIC 3D — simulator lalu lintas sepeda motor dengan peta pusat Kota Sidoarjo. Mainkan Career, Free Ride, Endless Traffic, dan Delivery Job.">
+  <meta name="application-name" content="CIA TRAFFIC 3D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CIA TRAFFIC 3D — Sidoarjo">
+  <meta property="og:description" content="Jelajahi pusat Kota Sidoarjo dalam simulator lalu lintas 3D.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./public/icon.svg" type="image/svg+xml">
   <title>CIA TRAFFIC 3D — Sidoarjo</title>
@@ -11,18 +20,18 @@
 </head>
 <body>
   <main id="game">
-    <div id="viewport"></div>
-    <div id="hud">
+    <div id="viewport" role="img" aria-label="Tampilan dunia permainan 3D CIA Traffic Sidoarjo"></div>
+    <div id="hud" aria-label="Kontrol dan informasi permainan">
       <div class="hud-top">
         <div class="brand"><span class="brand-dot"></span><div><b>CIA TRAFFIC 3D</b><small>SIDOARJO • WEB V2</small></div></div>
-        <div class="stats">
+        <div class="stats" aria-label="Statistik perjalanan" aria-live="off">
           <div><small>KECEPATAN</small><b><span id="speed">0</span><em> km/j</em></b></div>
           <div><small>JARAK</small><b><span id="distance">0</span><em> m</em></b></div>
           <div><small>KOIN</small><b><span id="coins">0</span><em> C</em></b></div>
         </div>
         <button id="pause" aria-label="Jeda">Ⅱ</button>
       </div>
-      <section id="mission-panel" class="mission-panel" aria-live="polite">
+      <section id="mission-panel" class="mission-panel" aria-label="Misi saat ini" aria-live="polite">
         <div class="mission-heading"><span>CAREER MODE</span><b>OBJECTIVE</b></div>
         <strong id="mission-title">Memuat misi…</strong>
         <p id="mission-objective">Kunjungi landmark pusat kota Sidoarjo.</p>
@@ -40,15 +49,15 @@
         </div>
       </div>
     </div>
-    <div id="loading" class="overlay">
+    <div id="loading" class="overlay" role="status" aria-live="polite" aria-label="Memuat permainan">
       <div class="load-card">
         <div class="loader"></div>
         <h1>MEMUAT KOTA SIDOARJO</h1>
         <p id="load-status">Memuat jalan, fasad bangunan, pepohonan, landmark dan lalu lintas…</p>
-        <div class="progress"><span id="progress"></span></div>
+        <div class="progress" role="progressbar" aria-label="Progres pemuatan" aria-valuemin="0" aria-valuemax="100"><span id="progress"></span></div>
       </div>
     </div>
-    <div id="pause-screen" class="overlay hidden">
+    <div id="pause-screen" class="overlay hidden" aria-label="Menu jeda">
       <div class="load-card pause-card">
         <h1>PERMAINAN DIJEDA</h1>
         <p>Jelajahi pusat kota Sidoarjo.</p>
@@ -57,11 +66,11 @@
         <button id="back-menu" class="secondary">MENU UTAMA</button>
       </div>
     </div>
-    <div id="main-menu" class="overlay hidden">
+    <div id="main-menu" class="overlay hidden" aria-label="Menu utama CIA Traffic 3D">
       <div class="load-card main-menu-card">
         <div class="menu-brand">CIA <span>TRAFFIC</span> 3D</div>
-        <p class="menu-subtitle">PUSAT KOTA SIDOARJO</p>
-        <div class="menu-modes">
+        <p class="menu-subtitle">PUSAT KOTA SIDOARJO <span aria-hidden="true">•</span> SIMULATOR 3D</p>
+        <nav class="menu-modes" aria-label="Pilih mode permainan">
           <button id="mode-career" class="mode-primary"><b>CAREER MODE</b><small>Jalankan rangkaian misi landmark</small></button>
           <button id="mode-free" class="mode-secondary"><b>FREE RIDE</b><small>Jelajahi kota tanpa target misi</small></button>
           <button id="mode-endless" class="mode-secondary"><b>ENDLESS TRAFFIC</b><small>Jelajahi sejauh mungkin dengan tertib</small></button>
@@ -70,8 +79,13 @@
         <p class="menu-footnote">Peta © OpenStreetMap contributors · ODbL 1.0<br>Foto Alun-Alun: Pemerintah Kabupaten Sidoarjo (domain publik)<br>Foto Masjid Agung: Vebra · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
       </div>
     </div>
-    <div class="attribution">© OpenStreetMap contributors · ODbL 1.0</div>
+    <div class="attribution">Peta © OpenStreetMap contributors · ODbL 1.0</div>
   </main>
+  <noscript>
+    <div style="position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#101820;color:#fff;text-align:center;font:16px system-ui">
+      <div><h1>CIA TRAFFIC 3D</h1><p>Game ini memerlukan JavaScript agar dunia 3D, peta, dan kontrol dapat berjalan. Aktifkan JavaScript di browser lalu muat ulang halaman.</p></div>
+    </div>
+  </noscript>
   <script type="module" src="./src/game.js"></script>
 </body>
 </html>
