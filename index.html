@@ -27,12 +27,12 @@
         <div class="stats" aria-label="Statistik perjalanan" aria-live="off">
           <div><small>KECEPATAN</small><b><span id="speed">0</span><em> km/j</em></b></div>
           <div><small>JARAK</small><b><span id="distance">0</span><em> m</em></b></div>
-          <div><small>KOIN</small><b><span id="coins">0</span><em> C</em></b></div>
+          <div><small id="coin-label">KOIN</small><b><span id="coins">0</span><em> C</em></b></div>
         </div>
         <button id="pause" aria-label="Jeda">Ⅱ</button>
       </div>
       <section id="mission-panel" class="mission-panel" aria-label="Misi saat ini" aria-live="polite">
-        <div class="mission-heading"><span>CAREER MODE</span><b>OBJECTIVE</b></div>
+        <div class="mission-heading"><span id="mission-mode-label">CAREER MODE</span><b>OBJECTIVE</b></div>
         <strong id="mission-title">Memuat misi…</strong>
         <p id="mission-objective">Kunjungi landmark pusat kota Sidoarjo.</p>
         <div class="mission-bar"><span id="mission-progress"></span></div>
@@ -75,6 +75,7 @@
           <button id="mode-free" class="mode-secondary"><b>FREE RIDE</b><small>Jelajahi kota tanpa target misi</small></button>
           <button id="mode-endless" class="mode-secondary"><b>ENDLESS TRAFFIC</b><small>Jelajahi sejauh mungkin dengan tertib</small></button>
           <button id="mode-delivery" class="mode-secondary"><b>DELIVERY JOB</b><small>Antarkan paket ke tujuan</small></button>
+          <button id="mode-weave" class="mode-weave"><b>TRAFFIC FLOW</b><small>Lewati arus kendaraan melalui jalur yang aman</small></button>
         </div>
         <p class="menu-footnote">Peta © OpenStreetMap contributors · ODbL 1.0<br>Foto Alun-Alun: Pemerintah Kabupaten Sidoarjo (domain publik)<br>Foto Masjid Agung: Vebra · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
       </div>
