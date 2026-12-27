@@ -133,6 +133,8 @@ function addRoad(feature,tags,points) {
   }
 }
 let buildingCount=0, roadCount=0, poiCount=0, greenCount=0;
+const landmarks=[];
+const poiIds=new Set();
 const poiName=/alun-alun sidoarjo/i;
 let playerStart=null, playerStartSource=null;
 
@@ -192,12 +194,24 @@ for (const feature of collection.features) {
     tags.public_transport || tags.leisure || tags.building==="train_station"
   );
   if (hasPoi) {
-    tile.pois.push({
+    const poiRecord={
       id:feature.id,
       name:String(tags.name),
       category:String(tags.amenity ?? tags.tourism ?? tags.historic ?? tags.shop ?? tags.leisure ?? "place"),
       point:toTilePoints([center],tx,tz)[0]
-    });
+    };
+    tile.pois.push(poiRecord);
+    if (!poiIds.has(feature.id)) {
+      poiIds.add(feature.id);
+      landmarks.push({
+        id:feature.id,
+        name:poiRecord.name,
+        category:poiRecord.category,
+        x:Number(cx.toFixed(2)),
+        z:Number(cz.toFixed(2)),
+        tile:tileKey(tx,tz)
+      });
+    }
     poiCount++;
   }
 
@@ -246,6 +260,7 @@ const index={
   tile_size_m:tileSize,
   player_start:playerStart,
   player_start_source:playerStartSource,
+  landmarks:landmarks.sort((a,b)=>a.name.localeCompare(b.name)),
   totals:{
     tiles:tileIndex.length,
     road_features:roadCount,
