@@ -203,6 +203,39 @@ function mergeGeometryList(geometries){
   merged.computeBoundingSphere();
   return merged;
 }
+function addGreenArea(tile,area){
+  const ring=area.rings?.[0];
+  if(!ring||ring.length<4)return;
+  const shape=new THREE.Shape();
+  shape.moveTo(ring[0][0],-ring[0][1]);
+  for(let i=1;i<ring.length;i++)shape.lineTo(ring[i][0],-ring[i][1]);
+  shape.closePath();
+  const geometry=new THREE.ShapeGeometry(shape);
+  geometry.rotateX(-Math.PI/2);
+  const mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({color:0x567d50,roughness:1,side:THREE.DoubleSide}));
+  mesh.position.set(tile.tx*state.index.tile_size_m,.015,tile.tz*state.index.tile_size_m);
+  tile.group.add(mesh);
+  const samples=[.18,.42,.68,.86];
+  for(const t of samples){
+    const point=ring[Math.min(ring.length-2,Math.floor(t*(ring.length-1)))];
+    addTree(tile,point[0],point[1],.75+((Math.floor(t*100)%3)*.12));
+  }
+}
+function addTree(tile,x,z,scale=1){
+  const tree=new THREE.Group();
+  const trunk=new THREE.Mesh(
+    new THREE.CylinderGeometry(.13*scale,.2*scale,2.2*scale,6),
+    new THREE.MeshStandardMaterial({color:0x6b4a32,roughness:1})
+  );
+  trunk.position.y=1.1*scale;tree.add(trunk);
+  const crown=new THREE.Mesh(
+    new THREE.ConeGeometry(1.05*scale,2.8*scale,7),
+    new THREE.MeshStandardMaterial({color:0x376b43,roughness:1})
+  );
+  crown.position.y=3.05*scale;crown.castShadow=true;tree.add(crown);
+  tree.position.set(tile.tx*state.index.tile_size_m+x,0,tile.tz*state.index.tile_size_m+z);
+  tile.group.add(tree);
+}
 function buildingColor(kind){
   const s=String(kind||"").toLowerCase();
   if(["commercial","retail","industrial","warehouse"].includes(s))return 0xb5a99a;
@@ -226,6 +259,7 @@ function loadTile(meta){
       }
       for(const building of data.buildings??[])addBuilding(tile,building);
       mergeTileBuildingBatches(tile);
+      for(const green of data.green_areas??[])addGreenArea(tile,green);
       for(const p of data.pois??[]){
         const marker=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.7,8),new THREE.MeshStandardMaterial({color:0xd8b35e,emissive:0x2a1800}));
         marker.position.set(p.point[0]+data.tx*state.index.tile_size_m,.35,p.point[1]+data.tz*state.index.tile_size_m);
