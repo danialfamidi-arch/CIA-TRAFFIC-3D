@@ -1,0 +1,12 @@
+{
+  "name": "cia-traffic-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "map:fetch": "node scripts/fetch-central-sidoarjo.mjs"
+  },
+  "dependencies": {
+    "osmtogeojson": "3.0.0-beta.5"
+  }
+}
