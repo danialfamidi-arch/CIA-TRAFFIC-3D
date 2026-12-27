@@ -128,6 +128,7 @@ function addRoad(feature,tags,points) {
     for (let tz=minTZ;tz<=maxTZ;tz++) {
       getTile(tx,tz).roads.push({
         id:feature.id, kind:String(tags.highway), name:tags.name ?? "",
+        lanes:tags.lanes ?? null, oneway:tags.oneway ?? "no", surface:tags.surface ?? "unknown",
         points:toTilePoints(points,tx,tz)
       });
     }
