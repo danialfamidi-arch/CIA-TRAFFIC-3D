@@ -62,7 +62,7 @@ jobs:
           set +o pipefail
           yes | "$SDKMANAGER" --licenses >/dev/null
           set -o pipefail
-          "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          "$SDKMANAGER" --channel=3 --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
           "$SDKMANAGER" --list_installed
 
       - name: Install JavaScript dependencies
