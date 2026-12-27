@@ -1,0 +1,37 @@
+{
+  "project": "CIA TRAFFIC 3D",
+  "dataset": "central-sidoarjo-osm-base",
+  "version": 1,
+  "retrieved_at": "2026-12-27T17:05:52.760Z",
+  "coverage": "Kecamatan Sidoarjo administrative district; provisional OSM boundary",
+  "boundary": {
+    "source": "OpenStreetMap administrative relation",
+    "osm_relation_id": 9680045,
+    "name": "Sidoarjo",
+    "admin_level": "6",
+    "geometry_type": "Polygon",
+    "official_geoportal_crosscheck": "pending"
+  },
+  "data_source": "OpenStreetMap via Overpass API",
+  "license": "Open Database License (ODbL) 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "output_crs": "EPSG:4326",
+  "counts": {
+    "total_features": 70531,
+    "roads": 5209,
+    "buildings": 64829,
+    "shops": 67,
+    "rail": 63,
+    "waterways": 46,
+    "parks_and_leisure": 13,
+    "amenities": 207,
+    "tourism": 12,
+    "historic": 3
+  },
+  "warnings": [
+    "OSM boundary is provisional and must be compared with the current Sidoarjo Geoportal boundary before production acceptance.",
+    "OSM building footprints do not guarantee complete coverage or correct building heights.",
+    "No Google Maps or Street View imagery is copied into this dataset.",
+    "Shop facade photographs and detailed landmark models require separately documented image/asset rights."
+  ]
+}
