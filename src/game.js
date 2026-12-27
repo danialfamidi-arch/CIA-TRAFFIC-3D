@@ -648,4 +648,9 @@ addEventListener("resize",()=>{
   state.camera.aspect=innerWidth/innerHeight;state.camera.updateProjectionMatrix();
   state.renderer.setSize(innerWidth,innerHeight);
 });
+if("serviceWorker" in navigator && location.protocol !== "file:"){
+  navigator.serviceWorker.register("./sw.js",{scope:"./"})
+    .then(()=>console.info("[CIA TRAFFIC 3D] Offline cache enabled"))
+    .catch(error=>console.warn("[CIA TRAFFIC 3D] Service worker unavailable:",error));
+}
 boot();
