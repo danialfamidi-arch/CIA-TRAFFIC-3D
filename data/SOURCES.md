@@ -1,31 +1,48 @@
 # Geographic sources and licensing
 
-## Primary planning references
+## Current planning-law reference
 
-1. **Perda Kabupaten Sidoarjo No. 1 Tahun 2019**, RDTR Bagian Wilayah Perkotaan Sidoarjo 2019–2039. The appendices include the BWP Sidoarjo scope map, road-network plan and detailed block maps.
-   - https://jdih.sidoarjokab.go.id/filePeraturan/PERDA/2019/PERDA_HUKUM_001_2019.pdf
-2. **Geoportal Sidoarjo**, official geospatial information portal and GIS web services.
-   - https://www.geoportal.sidoarjokab.go.id/
-3. **Peta Jalan & Infrastruktur Sidoarjo**, official road and infrastructure information.
-   - https://www.sidoarjokab.go.id/peta-jalan
-4. **OpenStreetMap**, roads, building footprints, rail, waterways and POIs.
-   - https://www.openstreetmap.org/
+1. **Perda Kabupaten Sidoarjo No. 4 Tahun 2024**, Rencana Tata Ruang Wilayah Kabupaten Sidoarjo Tahun 2024–2044. It is listed as in force and expressly revokes Perda No. 1 Tahun 2019 (the former RDTR BWP Sidoarjo 2019–2039).
+   - BPK regulation record: https://peraturan.bpk.go.id/Details/296201/perda-kab-sidoarjo-no-4-tahun-2024
+   - Official Sidoarjo JDIH record: https://jdih.sidoarjokab.go.id/dokumen/1855-1855-perda-004-2024
+   - Official JDIH PDF: https://jdih.sidoarjokab.go.id/filePeraturan/PERDA/2024/PERDA_DP2CKTR_004_2024.pdf
+2. **Perda Kabupaten Sidoarjo No. 1 Tahun 2019**, former RDTR BWP Sidoarjo 2019–2039. Historical context only; it was revoked by Perda No. 4 Tahun 2024 and must not be treated as the currently effective RDTR boundary.
+   - BPK record: https://peraturan.bpk.go.id/Details/121645/perda-kab-sidoarjo-no-1-tahun-2019
+   - Historical JDIH PDF: https://jdih.sidoarjokab.go.id/filePeraturan/PERDA/2019/PERDA_HUKUM_001_2019.pdf
 
-## OpenStreetMap license
+## Official geospatial references
 
-OpenStreetMap data is licensed under the Open Data Commons Open Database License (ODbL). Public game/map presentation must visibly credit OpenStreetMap contributors and make the ODbL availability clear. See:
-- https://www.openstreetmap.org/copyright
-- https://osmfoundation.org/wiki/Licence/Attribution_Guidelines
+- **Geoportal Sidoarjo** — official geospatial portal describing its GIS web services and shareable geospatial information: https://www.geoportal.sidoarjokab.go.id/
+- Geoportal catalogue: https://www.geoportal.sidoarjokab.go.id/catalogue/
+- Geoportal developer information: https://www.geoportal.sidoarjokab.go.id/developer/
+- Open Data Sidoarjo "Peta desa" dataset: https://opendata.sidoarjokab.go.id/id/dataset/peta-desa
+- Open Data Sidoarjo "Data SHP Peta Dasar": https://opendata.sidoarjokab.go.id/id/dataset/data-shp-peta-dasar
+
+Important: the cited Open Data Sidoarjo XLS resources show "No License Provided". Do not redistribute or merge them into the game until reuse permission or a compatible license is documented. The Geoportal documents GIS services (WMS/WFS/WCS/CSW), but a specific layer/service URL and its reuse terms still must be validated before treating it as the accepted source polygon.
+
+## OpenStreetMap
+
+- Main map: https://www.openstreetmap.org/
+- Copyright and license: https://www.openstreetmap.org/copyright
+- OSM Foundation attribution guidance: https://osmfoundation.org/wiki/Licence/Attribution_Guidelines
+- Overpass API language guide: https://wiki.openstreetmap.org/wiki/Overpass_API/Language_Guide
+
+OpenStreetMap data is licensed under the Open Database License (ODbL). Preserve OSM IDs and source metadata, show visible attribution in-game, and provide the applicable ODbL notice for OSM-derived databases.
 
 Suggested in-game attribution:
 "Map data © OpenStreetMap contributors — ODbL"
 
-Keep OSM-derived data provenance and required license notices with the distributed data.
+## Imagery and 3D asset rights
 
-## Government data caution
+Do not extract Google Maps or Street View imagery for building textures or 3D reconstruction without express permission/license. Prefer original photos with documented permission, public-domain/compatible licensed imagery, or original procedural materials. Keep a per-asset record of author, source URL, license, and permission.
 
-Some Sidoarjo Open Data road datasets currently display "No License Provided". Do not redistribute or merge those datasets into the game until the data publisher confirms reuse rights in writing or publishes a compatible license.
+## Provenance for every generated dataset
 
-## Imagery caution
-
-Do not extract Google Maps or Street View imagery for building textures or 3D reconstruction without express permission/license. Prefer original photos with documented permission, public-domain/compatible licensed imagery, or original procedural materials.
+Each generated package must include:
+- retrieval timestamp (UTC);
+- source service and query;
+- selected boundary relation/layer ID;
+- source CRS and output CRS;
+- license and attribution;
+- feature counts by layer;
+- validation warnings and any known omissions.
