@@ -2,64 +2,63 @@
 
 ## V1 coverage decision
 
-V1 covers **the whole Kecamatan Sidoarjo administrative district** as the practical, reproducible first map extent for the user's request "seluruh pusat kota Sidoarjo". It does **not** mean the entire Kabupaten Sidoarjo. The game area is defined by the current administrative boundary relation selected from OpenStreetMap (OSM), then checked against the latest official Sidoarjo Geoportal boundary layer before it is accepted as final.
+V1 covers **Kecamatan Sidoarjo** as the practical administrative extent for the user's requested central Sidoarjo map. It is not the whole Kabupaten Sidoarjo. The boundary is provisionally selected from OpenStreetMap (OSM) and must be cross-checked against the current Sidoarjo Geoportal before production acceptance.
 
-The 2019 RDTR for BWP Sidoarjo is useful as historical planning context and for identifying former planning blocks/localities, but it must **not** be cited as the currently effective legal boundary: Perda Kabupaten Sidoarjo No. 4 Tahun 2024 expressly revoked Perda No. 1 Tahun 2019. Use the 2024–2044 RTRW and current official GIS data for current planning/legal checks.
+The 2019 RDTR BWP Sidoarjo is historical planning context only: Perda Kabupaten Sidoarjo No. 4 Tahun 2024 revoked Perda No. 1 Tahun 2019. Use the 2024–2044 RTRW and current government GIS data for present-day legal planning checks.
+
+## Critical administrative-level convention
+
+For Indonesia in OSM, **admin_level=6 is Kecamatan** and **admin_level=7 is Desa/Kelurahan**. The resolver and query must use admin_level=6 for Kecamatan Sidoarjo. A level-7 relation must never be treated as the district boundary.
 
 ## Boundary and validation rules
 
-1. The extraction script searches OSM for one administrative relation named "Sidoarjo" or "Kecamatan Sidoarjo" with `admin_level=7`, the expected district level in the Indonesian administrative hierarchy.
-2. The script fails closed if there is no unique relation. It must not silently choose the Kabupaten boundary, use a bounding box as a substitute, or invent coordinates.
-3. The selected OSM relation is an **OSM working boundary**, not a certified government boundary. Compare it with the current Sidoarjo Geoportal layer before production release.
-4. Obtain and archive the matching official administrative polygon when its service URL, data date, CRS and reuse terms can be verified. Store it under `data/source/` with metadata and checksum.
-5. Reproject to WGS84 (EPSG:4326) for Overpass extraction. Keep the original source CRS metadata.
-6. Clip or query all roads, buildings, rail, waterways, landuse, parks and POIs to the validated district polygon.
-7. If OSM does not contain a unique district boundary relation, stop and supply a verified official GeoJSON boundary as the next input.
+1. Search for exactly one OSM administrative relation named "Sidoarjo" or "Kecamatan Sidoarjo", tagged boundary=administrative and admin_level=6.
+2. Fail closed if no unique relation is returned. Never silently select a village, the Kabupaten boundary, or an invented bounding box.
+3. The OSM relation is a provisional working boundary, not a certified government boundary. Compare it with the latest official Sidoarjo Geoportal layer before production.
+4. Store any accepted official polygon under `data/source/` with source URL, retrieval date, publisher, license, CRS and checksum.
+5. Convert a copy to WGS84 (EPSG:4326) for OSM extraction while retaining original CRS metadata.
+6. Query/clip road, building, shop, rail, waterway, land-use, park and POI layers to the selected district polygon.
 
-## Data layers
+## Geographic layers
 
-| Layer | Source / method | Required fields |
+| Layer | Source | Required information |
 |---|---|---|
-| Boundary | OSM admin relation as provisional; current Sidoarjo Geoportal for authoritative check | source, source_date, CRS, relation_id |
-| Roads | OpenStreetMap | osm_id, highway, name, surface, lanes, width, oneway |
-| Buildings | OpenStreetMap building footprints | osm_id, building, levels, height, name |
-| Shops | OpenStreetMap shop tags; facade photos only with rights | osm_id, shop, name, image_rights |
-| Rail | OpenStreetMap | osm_id, railway, name |
-| Waterways | OpenStreetMap / verified government data | osm_id, waterway, name |
-| Land use / parks | OpenStreetMap and compatible official data | osm_id, landuse/leisure, name |
-| POIs / landmarks | OSM plus independently verified official sources | name, category, source, verification_status |
-| Shop facades | Original photos with permission or assets with explicit reuse license | image, photographer, license, permission |
+| Boundary | OSM level-6 relation, checked against official Geoportal | relation/layer ID, source date, CRS |
+| Roads | OpenStreetMap | OSM ID, highway, name, lanes, surface, width, oneway |
+| Buildings | OpenStreetMap footprints | OSM ID, building type, levels, height, name |
+| Shops | OSM shop tags and separately licensed imagery | OSM ID, shop type, name, facade-image rights |
+| Rail | OpenStreetMap | OSM ID, railway type, name |
+| Waterways | OSM / compatible official GIS | OSM ID, waterway type, name |
+| Parks and land use | OSM / compatible official GIS | OSM ID, landuse/leisure, name |
+| POIs | OSM and independently verified sources | name, category, coordinates, verification status |
 
-## Real-world fidelity rules
+## City fidelity rules
 
-- Preserve real road alignments, intersections, block shapes and building footprints where source data supports them.
-- Generate 3D massing from footprints; use measured height/levels when available. Never label estimated height as measured.
-- Match named landmarks against official/authorized references and retain provenance on every asset.
-- Use photo references only where the photographer/rightsholder grants permission or the license explicitly allows game use.
-- Google Maps / Street View imagery must not be copied into game textures or used as a 3D reconstruction source unless a specific license or permission expressly permits that use.
-- Mark each feature as `verified`, `estimated`, or `placeholder`; keep confidence and source provenance.
+- Preserve real road centerlines, intersections, blocks and building footprints when supported by source data.
+- Use recorded building levels/heights where available. Estimated heights must be labelled as estimated.
+- Verify landmark placement against official/authorized references.
+- Use shop-front photography only where the photographer/rightsholder grants permission or the license explicitly permits game reuse.
+- Do not copy Google Maps or Street View imagery into textures or use it to reconstruct buildings unless a specific license/permission expressly allows this.
+- Every feature must carry provenance and a status: `verified`, `estimated`, or `placeholder`.
 
-## Game streaming / performance
+## Android world streaming
 
-- Split the validated district into spatial tiles (initial target: 500 m grid; tune after profiling).
-- Load nearby tiles and unload distant tiles.
-- Use instancing for repeated street furniture and vegetation.
-- Use LODs and collision meshes separate from render meshes.
-- Keep road centerlines and building footprints as source data; generate optimized game meshes as derived build artifacts.
+- Begin with a 500 m spatial grid, then tune tile size after profiling.
+- Load nearby tiles and release distant ones.
+- Instance repeated street furniture, trees and lamps.
+- Use LODs, occlusion and separate simplified collision meshes.
+- Keep source GIS files separate from optimized game meshes.
 
 ## Delivery phases
 
-1. **V1-A Boundary:** fetch the current Kecamatan Sidoarjo OSM admin relation; compare it with the latest official Geoportal boundary layer and record the result.
-2. **V1-B Base geography:** extract roads, buildings, shops, rail, waterways, parks and POIs; preserve OSM IDs and attribution.
-3. **V1-C Verification:** inspect major roads, junctions and landmark locations against official sources and photo references that may legally be used.
-4. **V1-D 3D city:** generate terrain, road surfaces, building massing, sidewalks, signs and street furniture.
-5. **V1-E Landmark detail:** model Alun-Alun Sidoarjo, Monumen Jayandaru, Masjid Agung, the station and other verified central-city landmarks.
+1. **V1-A Boundary:** resolve the level-6 district relation; compare with the current official Geoportal boundary.
+2. **V1-B Base geography:** extract roads, buildings, shops, rail, waterways, parks and POIs.
+3. **V1-C Verification:** review road connectivity, major intersections and landmark locations.
+4. **V1-D 3D city:** generate terrain, road surfaces, sidewalks, buildings, signs and street furniture.
+5. **V1-E Landmark detail:** model Alun-Alun Sidoarjo, Monumen Jayandaru, Masjid Agung, Stasiun Sidoarjo and other verified landmarks.
 6. **V1-F Optimization:** tile streaming, LOD, occlusion, texture compression and Android profiling.
-7. **V1-G Acceptance:** check road connectivity, landmark locations, building coverage, attribution and device performance.
+7. **V1-G Acceptance:** check geometry coverage, source licensing, visual fidelity and performance.
 
-## Current implementation status
+## Current status
 
-- Repository includes this plan, a POI seed registry, source notes, and an Overpass query template.
-- A reproducible Node.js OSM extraction script and manual GitHub Actions workflow are being added.
-- No live city extract, official government boundary polygon, verified building-height dataset, or licensed shop-facade photo set has yet been accepted into the game.
-- Therefore V1 is not yet a complete or 100%-verified 3D reconstruction. The next output from the workflow is a data artifact to inspect and validate before scene generation.
+The repository contains the extraction script, source/POI documentation and a manual GitHub Actions workflow. The map has not yet been extracted or validated. OSM footprints do not guarantee complete buildings or measured heights, and a complete photorealistic reconstruction is not yet available.
