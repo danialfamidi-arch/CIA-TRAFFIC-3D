@@ -10,6 +10,7 @@ on:
       - "scripts/prepare-web.mjs"
       - "scripts/configure-android.mjs"
       - "package.json"
+      - "package-lock.json"
       - "capacitor.config.json"
       - ".github/workflows/build-android.yml"
   workflow_dispatch:
@@ -24,7 +25,10 @@ concurrency:
 jobs:
   build-debug-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env:
+      ANDROID_HOME: ${{ runner.temp }}/android-sdk
+      ANDROID_SDK_ROOT: ${{ runner.temp }}/android-sdk
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -40,19 +44,38 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 37
+      - name: Install Android command-line tools
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          set -euo pipefail
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          cd "$ANDROID_HOME/cmdline-tools"
+          curl -fsSLo commandlinetools.zip https://dl.google.com/android/repository/commandlinetools-linux-14742923_latest.zip
+          mkdir -p latest
+          unzip -q commandlinetools.zip -d latest
+          mv latest/cmdline-tools/* latest/
+          rmdir latest/cmdline-tools
+          rm commandlinetools.zip
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Accept Android licenses and install SDK packages
+        run: |
+          set -euo pipefail
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null
+          "$SDKMANAGER" --install "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          "$SDKMANAGER" --list_installed
 
       - name: Install JavaScript dependencies
         run: npm install
 
       - name: Prepare bundled game assets
         run: npm run prepare:web
+
+      - name: Verify bundled Three.js and map index
+        run: |
+          test -s www/vendor/three.module.js
+          test -s www/public/data/city-index.json
 
       - name: Add Capacitor Android platform
         run: npx cap add android
