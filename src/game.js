@@ -12,7 +12,7 @@ const state = {
   lastTime:0,loaded:0,coins:0
 };
 const colors = {
-  sky:0x9fc0ce,ground:0x777d75,road:0x30363a,
+  sky:0xa8cfdd,ground:0x67835e,road:0x30363a,
   building:0xb8b5aa,window:0x65828d,green:0x476d4d
 };
 
@@ -102,7 +102,7 @@ function addRoad(tile,road){
   else if(["residential","unclassified","living_street"].includes(kind))width=5.5;
   else if(["service","track","footway","path","cycleway"].includes(kind))width=2.2;
 
-  const vertices=[],indices=[],markVertices=[],markIndices=[];
+  const vertices=[],indices=[],markVertices=[],markIndices=[],walkVertices=[],walkIndices=[];
   for(let i=0;i<points.length-1;i++){
     const a=points[i],b=points[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
     if(len<.05)continue;
@@ -110,6 +110,16 @@ function addRoad(tile,road){
     const base=vertices.length/3;
     vertices.push(a[0]+px,.035,a[1]+pz,a[0]-px,.035,a[1]-pz,b[0]+px,.035,b[1]+pz,b[0]-px,.035,b[1]-pz);
     indices.push(base,base+2,base+1,base+1,base+2,base+3);
+    if(width>=4.5 && !["footway","path","cycleway","track","service"].includes(kind)){
+      for(const side of [-1,1]){
+        const inner=width/2+.05,outer=width/2+1.55;
+        const ix=-dz/len*inner*side,iz=dx/len*inner*side;
+        const ox=-dz/len*outer*side,oz=dx/len*outer*side;
+        const wb=walkVertices.length/3;
+        walkVertices.push(a[0]+ix,.018,a[1]+iz,a[0]+ox,.018,a[1]+oz,b[0]+ix,.018,b[1]+iz,b[0]+ox,.018,b[1]+oz);
+        walkIndices.push(wb,wb+2,wb+1,wb+1,wb+2,wb+3);
+      }
+    }
 
     if(width>=4.5 && !["footway","path","cycleway","track","service"].includes(kind)){
       const dashStep=road.oneway==="yes"?16:15;
@@ -134,6 +144,14 @@ function addRoad(tile,road){
   mesh.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
   mesh.receiveShadow=true;state.roadRoot.add(mesh);
 
+  if(walkIndices.length){
+    const sg=new THREE.BufferGeometry();
+    sg.setAttribute("position",new THREE.Float32BufferAttribute(walkVertices,3));
+    sg.setIndex(walkIndices);sg.computeVertexNormals();
+    const sidewalk=new THREE.Mesh(sg,new THREE.MeshStandardMaterial({color:0x9b9b8e,roughness:1,side:THREE.DoubleSide}));
+    sidewalk.position.set(tile.tx*state.index.tile_size_m,0,tile.tz*state.index.tile_size_m);
+    sidewalk.receiveShadow=true;state.roadRoot.add(sidewalk);
+  }
   if(markIndices.length){
     const mg=new THREE.BufferGeometry();
     mg.setAttribute("position",new THREE.Float32BufferAttribute(markVertices,3));
