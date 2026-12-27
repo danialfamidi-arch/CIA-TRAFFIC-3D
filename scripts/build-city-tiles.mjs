@@ -119,6 +119,7 @@ function addRoad(feature,tags,points) {
     const center=meanPoint(points), [x,z]=toLocal(center), [tx,tz]=tileXY(x,z);
     getTile(tx,tz).roads.push({
       id:feature.id, kind:String(tags.highway), name:tags.name ?? "",
+      lanes:tags.lanes ?? null, oneway:tags.oneway ?? "no", surface:tags.surface ?? "unknown",
       points:toTilePoints(points,tx,tz)
     });
     return;
