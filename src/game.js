@@ -7,7 +7,7 @@ const state = {
   worldTiles:new Map(), requested:new Set(), roadIds:new Set(), roadRoot:null,
   trafficRoot:null,trafficPaths:[],trafficPathIds:new Set(),trafficSpawned:new Set(),trafficVehicles:[],trafficSpawnTimer:0,
   landmarks:[],missions:[],missionIndex:0,missionTarget:null,missionMarker:null,missionUiTimer:0,landmarkModels:new Set(),
-  santa:null, santaMixer:null, santaActions:{}, santaCurrentAction:null, santaModeTimer:0, santaWalkPhase:0,
+  santa:null, santaMixer:null, santaActions:{}, santaCurrentAction:null, santaModeTimer:0, santaWalkPhase:0, santaBones:{},
   mode:"career",
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
@@ -52,7 +52,7 @@ function makeRenderer(){
 }
 function loadSantaNpc(){
   const loader=new GLTFLoader();
-  loader.load("./public/models/santa-claus-animated.glb",gltf=>{
+  loader.load("./public/models/santa-claus-rigged.glb",gltf=>{
     const root=gltf.scene;
     root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
     const bounds=new THREE.Box3().setFromObject(root);
@@ -66,6 +66,7 @@ function loadSantaNpc(){
     root.rotation.y=Math.PI*.85;
     state.scene.add(root);
     state.santa=root;
+    root.traverse(node=>{if(node.isBone)state.santaBones[node.name]=node;});
     state.santaMixer=new THREE.AnimationMixer(root);
     for(const clip of gltf.animations){
       const action=state.santaMixer.clipAction(clip);
@@ -89,17 +90,31 @@ function updateSantaNpc(dt){
   const dx=state.santa.position.x-state.x,dz=state.santa.position.z-state.z;
   const near=Math.hypot(dx,dz)<13;
   state.santaModeTimer-=dt;
+  const b=state.santaBones,t=performance.now()/1000;
+  for(const bone of Object.values(b)){
+    if(!bone.userData.baseRotation)bone.userData.baseRotation=bone.rotation.clone();
+    bone.rotation.copy(bone.userData.baseRotation);
+  }
   if(near){
-    const talk=Object.keys(state.santaActions).find(n=>/talk|gesture/i.test(n));
-    const wave=Object.keys(state.santaActions).find(n=>/wave/i.test(n));
-    if(talk)playSantaAction(talk);
-    else if(wave)playSantaAction(wave);
-  }else if(state.santaModeTimer<=0){
-    const idle=Object.keys(state.santaActions).find(n=>/idle.?breath/i.test(n));
-    const walk=Object.keys(state.santaActions).find(n=>/walk.?natural|walk.?loop/i.test(n));
-    const choice=Math.random()<.72?idle:walk;
-    if(choice)playSantaAction(choice);
-    state.santaModeTimer=4+Math.random()*5;
+    if(state.santaActions.Idle_Breathing)playSantaAction("Idle_Breathing");
+    if(b.Head){b.Head.rotation.y+=Math.sin(t*1.8)*.14;b.Head.rotation.x+=Math.sin(t*3.1)*.045;}
+    if(b.Chest)b.Chest.rotation.x+=Math.sin(t*2.8)*.025;
+    if(b.LeftShoulder)b.LeftShoulder.rotation.z+=-.25+Math.sin(t*4)*.09;
+    if(b.LeftElbow)b.LeftElbow.rotation.z+=-.38+Math.sin(t*3.2)*.12;
+    if(b.RightShoulder)b.RightShoulder.rotation.z+=.32+Math.sin(t*4.4)*.12;
+    if(b.RightElbow)b.RightElbow.rotation.z+=.58+Math.sin(t*3.6)*.18;
+    if(b.RightWrist)b.RightWrist.rotation.x+=Math.sin(t*5)*.18;
+  }else{
+    if(state.santaModeTimer<=0){
+      const idle=Object.keys(state.santaActions).find(n=>/idle.?breath/i.test(n));
+      const walk=Object.keys(state.santaActions).find(n=>/walk/i.test(n));
+      const choice=Math.random()<.8?idle:walk;
+      if(choice)playSantaAction(choice);
+      state.santaModeTimer=5+Math.random()*6;
+    }
+    if(b.Head)b.Head.rotation.y+=Math.sin(t*.65)*.08;
+    if(b.LeftShoulder)b.LeftShoulder.rotation.z+=Math.sin(t*1.3)*.025;
+    if(b.RightShoulder)b.RightShoulder.rotation.z+=Math.sin(t*1.3+1)*.025;
   }
 }
 function makeBike(){
