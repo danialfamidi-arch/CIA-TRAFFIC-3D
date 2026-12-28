@@ -1,4 +1,5 @@
 import * as THREE from "../vendor/three.module.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const $ = (id) => document.getElementById(id);
 const state = {
@@ -6,6 +7,7 @@ const state = {
   worldTiles:new Map(), requested:new Set(), roadIds:new Set(), roadRoot:null,
   trafficRoot:null,trafficPaths:[],trafficPathIds:new Set(),trafficSpawned:new Set(),trafficVehicles:[],trafficSpawnTimer:0,
   landmarks:[],missions:[],missionIndex:0,missionTarget:null,missionMarker:null,missionUiTimer:0,landmarkModels:new Set(),
+  santa:null, santaMixer:null, santaActions:{}, santaCurrentAction:null, santaModeTimer:0, santaWalkPhase:0,
   mode:"career",
   x:0,z:0,yaw:0,speed:0,distance:0,
   throttle:false,brake:false,left:false,right:false,paused:false,
@@ -47,6 +49,58 @@ function makeRenderer(){
   state.scene.add(sun);
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(12000,12000),new THREE.MeshStandardMaterial({color:colors.ground,roughness:1}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-.3;ground.receiveShadow=true;state.scene.add(ground);
+}
+function loadSantaNpc(){
+  const loader=new GLTFLoader();
+  loader.load("./public/models/santa-claus-animated.glb",gltf=>{
+    const root=gltf.scene;
+    root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
+    const bounds=new THREE.Box3().setFromObject(root);
+    const size=bounds.getSize(new THREE.Vector3());
+    const height=Math.max(.001,size.y);
+    root.scale.setScalar(1.78/height);
+    const scaledBounds=new THREE.Box3().setFromObject(root);
+    root.position.y-=scaledBounds.min.y;
+    root.position.x=state.index.player_start.x+11;
+    root.position.z=state.index.player_start.z-13;
+    root.rotation.y=Math.PI*.85;
+    state.scene.add(root);
+    state.santa=root;
+    state.santaMixer=new THREE.AnimationMixer(root);
+    for(const clip of gltf.animations){
+      const action=state.santaMixer.clipAction(clip);
+      state.santaActions[clip.name]=action;
+    }
+    const idle=Object.keys(state.santaActions).find(n=>/idle.?breath/i.test(n))||Object.keys(state.santaActions)[0];
+    if(idle)playSantaAction(idle);
+    console.info("[CIA TRAFFIC] Santa NPC loaded",Object.keys(state.santaActions));
+  },undefined,error=>console.warn("[CIA TRAFFIC] Santa GLB belum tersedia/gagal dimuat:",error));
+}
+function playSantaAction(name){
+  const next=state.santaActions[name];
+  if(!next||state.santaCurrentAction===next)return;
+  next.reset().fadeIn(.25).play();
+  if(state.santaCurrentAction)state.santaCurrentAction.fadeOut(.25);
+  state.santaCurrentAction=next;
+}
+function updateSantaNpc(dt){
+  if(!state.santa||!state.santaMixer)return;
+  state.santaMixer.update(dt);
+  const dx=state.santa.position.x-state.x,dz=state.santa.position.z-state.z;
+  const near=Math.hypot(dx,dz)<13;
+  state.santaModeTimer-=dt;
+  if(near){
+    const talk=Object.keys(state.santaActions).find(n=>/talk|gesture/i.test(n));
+    const wave=Object.keys(state.santaActions).find(n=>/wave/i.test(n));
+    if(talk)playSantaAction(talk);
+    else if(wave)playSantaAction(wave);
+  }else if(state.santaModeTimer<=0){
+    const idle=Object.keys(state.santaActions).find(n=>/idle.?breath/i.test(n));
+    const walk=Object.keys(state.santaActions).find(n=>/walk.?natural|walk.?loop/i.test(n));
+    const choice=Math.random()<.72?idle:walk;
+    if(choice)playSantaAction(choice);
+    state.santaModeTimer=4+Math.random()*5;
+  }
 }
 function makeBike(){
   const root=new THREE.Group();
@@ -874,7 +928,7 @@ async function boot(){
     state.index=await response.json();
     state.x=state.index.player_start.x;state.z=state.index.player_start.z;
     state.landmarks=state.index.landmarks??[];
-    makeBike();bindControls();
+    makeBike();loadSantaNpc();bindControls();
     prepareMissions();
     setLoading(18,"Membaca data jalan dan bangunan…");
     updateStreaming();
