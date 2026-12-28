@@ -51,3 +51,9 @@ OpenStreetMap data is licensed under ODbL 1.0. Preserve attribution in-game and 
 - Geographic source and provenance notes: `data/SOURCES.md`.
 - Map-generation plan: `docs/MAP_DATA_PLAN.md`.
 
+
+## GDevelop migration (new editable project)
+
+**Native GDevelop 3D project:** `gdevelop/CIA-TRAFFIC-3D.json`. Project assets are in `gdevelop/assets/`. Open the existing project in https://editor.gdevelop.io/ after downloading the repository ZIP.
+
+The GDevelop base includes a custom CIA motorcycle GLB, 3D driving physics setup, third-person camera, touchscreen steering/throttle/brake controls and keyboard controls. The Three.js source and Sidoarjo geographic dataset remain in this repository as migration reference/rollback. The streamed OSM Sidoarjo city, landmarks, Santa NPC, traffic AI, missions and game modes still need full porting; see `gdevelop/MIGRATION-STATUS.txt`.

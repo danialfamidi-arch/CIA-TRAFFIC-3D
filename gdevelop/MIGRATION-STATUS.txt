@@ -1,0 +1,18 @@
+CIA TRAFFIC 3D — GDEVELOP MIGRATION
+
+Included:
+- Native GDevelop 3D project
+- Original low-poly motorcycle GLB
+- 3D driving physics scaffold and third-person camera
+- Touch steering, throttle and brake UI
+- Keyboard control mapper
+- 3D driving scene and obstacle objects
+
+Still to port:
+- Live OpenStreetMap Sidoarjo roads and building tiles
+- Sidoarjo landmarks and points of interest
+- Animated Santa NPC and avoidance logic
+- Career, Free Ride, Endless Traffic and Delivery Job modes
+- Missions, traffic spawning/path logic and saved progress
+
+Old Three.js source and geographic data remain in the repository for rollback. Do not remove them until the GDevelop project has been previewed and checked on-device.
